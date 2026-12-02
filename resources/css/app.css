@@ -1,0 +1,1182 @@
+@import 'tailwindcss';
+@plugin 'daisyui';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+:root {
+    --roller-red: #ff0108;
+    --roller-white: #f9fffe;
+    --roller-black: #000000;
+    --roller-orange: var(--roller-red);
+    --roller-ink: var(--roller-black);
+    --roller-paper: var(--roller-white);
+    --roller-selection: var(--roller-red);
+    --roller-admin-background: var(--roller-white);
+    --roller-sand: var(--roller-white);
+    --roller-warm-surface: var(--roller-white);
+    --roller-cool-surface: var(--roller-white);
+    --roller-panel: var(--roller-white);
+    --roller-sage: var(--roller-white);
+    --roller-sunshine: var(--roller-red);
+    --roller-success-surface: var(--roller-white);
+    --roller-success: var(--roller-black);
+    --roller-orange-surface: var(--roller-white);
+    --roller-table-surface: var(--roller-white);
+    --roller-orange-glow: rgb(255 1 8 / 22%);
+    --roller-white-glow: rgb(249 255 254 / 95%);
+    --roller-ink-shadow-soft: rgb(0 0 0 / 5%);
+    --roller-ink-shadow: rgb(0 0 0 / 16%);
+    --roller-ink-shadow-strong: rgb(0 0 0 / 18%);
+}
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-white: var(--roller-white);
+    --color-roller-white: var(--roller-white);
+    --color-black: var(--roller-black);
+    --color-roller-red: var(--roller-red);
+    --color-roller-orange: var(--roller-orange);
+    --color-roller-ink: var(--roller-ink);
+    --color-roller-paper: var(--roller-paper);
+    --color-roller-admin-background: var(--roller-admin-background);
+    --color-roller-sand: var(--roller-sand);
+    --color-roller-warm-surface: var(--roller-warm-surface);
+    --color-roller-cool-surface: var(--roller-cool-surface);
+    --color-roller-panel: var(--roller-panel);
+    --color-roller-sage: var(--roller-sage);
+    --color-roller-sunshine: var(--roller-sunshine);
+    --color-roller-success-surface: var(--roller-success-surface);
+    --color-roller-success: var(--roller-success);
+    --color-roller-orange-surface: var(--roller-orange-surface);
+    --color-roller-table-surface: var(--roller-table-surface);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+}
+
+::selection {
+    color: var(--roller-white);
+    background: var(--roller-selection);
+}
+
+.storefront-hero-glow {
+    background: radial-gradient(circle at 50% 42%, var(--roller-orange-glow), transparent 45%);
+}
+
+.product-card-glow {
+    background: radial-gradient(circle at 76% 20%, var(--roller-orange-glow), transparent 35%);
+}
+
+.product-detail-glow {
+    background: radial-gradient(circle at 55% 45%, var(--roller-white-glow), transparent 64%);
+}
+
+.roller-skate-shadow {
+    filter: drop-shadow(0 24px 22px var(--roller-ink-shadow));
+}
+
+.storefront-hero-skate-shadow {
+    filter: drop-shadow(0 35px 30px var(--roller-ink-shadow-strong));
+}
+
+.product-order-shadow {
+    box-shadow: 0 8px 30px var(--roller-ink-shadow-soft);
+}
+
+.notice--success,
+.notice--error {
+    border: 1px solid var(--roller-red);
+    background: var(--roller-white);
+    color: var(--roller-black);
+}
+
+.field-error,
+.inventory-stock-badge--low,
+.inventory-movement--decrease {
+    color: var(--roller-red);
+}
+
+.status-badge,
+.inventory-stock-badge {
+    border-radius: 9999px;
+    background: var(--roller-white);
+    color: var(--roller-black);
+}
+
+.status-badge {
+    border: 1px solid var(--roller-black);
+}
+
+.status-badge--pending {
+    border-color: var(--roller-red);
+    color: var(--roller-red);
+}
+
+.status-badge--confirmed {
+    border-color: var(--roller-red);
+    background: var(--roller-red);
+    color: var(--roller-white);
+}
+
+.status-badge--shipped {
+    border-color: var(--roller-black);
+    background: var(--roller-black);
+    color: var(--roller-white);
+}
+
+.status-badge--completed {
+    border-color: var(--roller-black);
+}
+
+.status-badge--cancelled {
+    border-color: var(--roller-black);
+    background: var(--roller-black);
+    color: var(--roller-white);
+}
+
+.dashboard-metric-icon {
+    background: var(--roller-white);
+    color: var(--roller-black);
+}
+
+.dashboard-metric-icon--alert {
+    background: var(--roller-red);
+    color: var(--roller-white);
+}
+
+.dashboard-metric-icon--accent {
+    color: var(--roller-red);
+}
+
+.inventory-stock-badge--available,
+.inventory-movement--increase {
+    color: var(--roller-black);
+}
+
+.admin-nav-link {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: rgb(249 255 254 / 55%);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.admin-nav-link--active {
+    background: rgb(249 255 254 / 10%);
+    color: var(--roller-white);
+}
+
+.admin-nav-link--inactive:hover {
+    background: rgb(249 255 254 / 5%);
+    color: var(--roller-white);
+}
+
+.admin-nav-icon {
+    margin-right: 0.75rem;
+    color: var(--roller-red);
+}
+
+.product-variant {
+    display: inline-block;
+    border: 1px solid rgb(0 0 0 / 15%);
+    border-radius: 0.375rem;
+    background: var(--roller-white);
+    padding: 0.5rem 0.75rem;
+    color: var(--roller-black);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.product-variant--unavailable {
+    border-color: rgb(0 0 0 / 5%);
+    background: rgb(0 0 0 / 3%);
+    color: rgb(0 0 0 / 35%);
+    text-decoration: line-through;
+}
+
+.product-card {
+    overflow: hidden;
+    border: 1px solid rgb(0 0 0 / 10%);
+    border-radius: 1.5rem;
+    background: var(--roller-white);
+}
+
+.product-card__link {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--roller-white);
+}
+
+.product-card-glow {
+    position: absolute;
+    inset: 0;
+}
+
+.product-card__image {
+    transition: transform 500ms ease;
+}
+
+.product-card__image--cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-card__image--contain {
+    position: absolute;
+    inset: 0;
+    width: 82%;
+    height: 82%;
+    margin: auto;
+    object-fit: contain;
+}
+
+.product-card__link:hover .product-card__image {
+    transform: scale(1.05);
+}
+
+.product-card__category {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    border-radius: 9999px;
+    background: rgb(249 255 254 / 90%);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.product-card__arrow {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: 9999px;
+    background: var(--roller-red);
+    color: var(--roller-white);
+    font-size: 1.25rem;
+    font-weight: 700;
+    transition: transform 150ms ease;
+}
+
+.product-card__link:hover .product-card__arrow {
+    transform: rotate(45deg);
+}
+
+.product-card__body {
+    padding: 1.25rem;
+}
+
+.product-card__details {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.product-card__name {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.product-card__name:hover {
+    color: var(--roller-red);
+}
+
+.product-card__tagline {
+    margin-top: 0.25rem;
+    color: rgb(0 0 0 / 55%);
+    font-size: 0.875rem;
+}
+
+.product-card__price {
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.product-card__form {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+.product-card__select {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid rgb(0 0 0 / 15%);
+    border-radius: 9999px;
+    background: var(--roller-white);
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.product-card__submit {
+    border: 0;
+    border-radius: 9999px;
+    background: var(--roller-black);
+    padding: 0.625rem 1rem;
+    color: var(--roller-white);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: background-color 150ms ease;
+}
+
+.product-card__submit:hover {
+    background: var(--roller-red);
+}
+
+.product-card__sold-out {
+    margin-top: 1.25rem;
+    border-radius: 9999px;
+    background: var(--roller-white);
+    padding: 0.625rem 1rem;
+    color: rgb(0 0 0 / 50%);
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.welcome-page {
+    display: grid;
+    min-height: 60vh;
+    place-content: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    text-align: center;
+}
+
+.welcome-page h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+}
+
+.welcome-page a {
+    color: var(--roller-red);
+    font-weight: 700;
+}
+
+
+@layer components {
+    .blade-style-001 {
+        @apply flex flex-wrap items-end justify-between gap-4;
+    }
+    .blade-style-002 {
+        @apply text-xs font-bold uppercase tracking-[0.18em] text-roller-orange;
+    }
+    .blade-style-003 {
+        @apply mt-2 text-3xl font-black tracking-[-0.06em] sm:text-4xl;
+    }
+    .blade-style-004 {
+        @apply mt-2 text-sm text-black/50;
+    }
+    .blade-style-005 {
+        @apply rounded-full bg-roller-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-roller-orange;
+    }
+    .blade-style-006 {
+        @apply ml-2;
+    }
+    .blade-style-007 {
+        @apply mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4;
+    }
+    .blade-style-008 {
+        @apply rounded-2xl bg-white p-5 shadow-sm;
+    }
+    .blade-style-009 {
+        @apply flex items-center justify-between;
+    }
+    .blade-style-010 {
+        @apply text-sm font-semibold text-black/55;
+    }
+    .blade-style-011 {
+        @apply grid h-9 w-9 place-items-center rounded-xl bg-roller-orange-surface text-roller-orange;
+    }
+    .blade-style-012 {
+        @apply mt-5 text-3xl font-black tracking-tight;
+    }
+    .blade-style-013 {
+        @apply mt-1 text-xs text-black/40;
+    }
+    .blade-style-014 {
+        @apply grid h-9 w-9 place-items-center rounded-xl;
+    }
+    .blade-style-015 {
+        @apply mt-1 inline-block text-xs font-semibold text-roller-orange hover:underline;
+    }
+    .blade-style-016 {
+        @apply rounded-2xl bg-roller-ink p-5 text-white shadow-sm;
+    }
+    .blade-style-017 {
+        @apply text-sm font-semibold text-white/60;
+    }
+    .blade-style-018 {
+        @apply grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-roller-orange;
+    }
+    .blade-style-019 {
+        @apply mt-5 text-2xl font-black tracking-tight;
+    }
+    .blade-style-020 {
+        @apply mt-1 text-xs text-white/40;
+    }
+    .blade-style-021 {
+        @apply mt-8 overflow-hidden rounded-2xl bg-white shadow-sm;
+    }
+    .blade-style-022 {
+        @apply flex items-center justify-between border-b border-black/5 px-5 py-5 sm:px-6;
+    }
+    .blade-style-023 {
+        @apply font-bold;
+    }
+    .blade-style-024 {
+        @apply mt-1 text-xs text-black/45;
+    }
+    .blade-style-025 {
+        @apply text-sm font-bold text-roller-orange hover:underline;
+    }
+    .blade-style-026 {
+        @apply px-6 py-10 text-center text-sm text-black/45;
+    }
+    .blade-style-027 {
+        @apply overflow-x-auto;
+    }
+    .blade-style-028 {
+        @apply w-full min-w-[650px] text-left text-sm;
+    }
+    .blade-style-029 {
+        @apply bg-roller-table-surface text-xs uppercase tracking-wider text-black/40;
+    }
+    .blade-style-030 {
+        @apply px-6 py-3 font-semibold;
+    }
+    .blade-style-031 {
+        @apply divide-y divide-black/5;
+    }
+    .blade-style-032 {
+        @apply px-6 py-4 font-bold;
+    }
+    .blade-style-033 {
+        @apply mt-1 text-xs font-normal text-black/40;
+    }
+    .blade-style-034 {
+        @apply px-6 py-4;
+    }
+    .blade-style-035 {
+        @apply px-6 py-4 font-semibold;
+    }
+    .blade-style-036 {
+        @apply rounded-full px-3 py-1 text-xs font-bold;
+    }
+    .blade-style-037 {
+        @apply rounded-full bg-white px-4 py-2 text-sm font-semibold text-black/55;
+    }
+    .blade-style-038 {
+        @apply mt-7 overflow-hidden rounded-2xl bg-white shadow-sm;
+    }
+    .blade-style-039 {
+        @apply border-b border-black/5 px-5 py-5 sm:px-6;
+    }
+    .blade-style-040 {
+        @apply w-full min-w-[900px] text-left text-sm;
+    }
+    .blade-style-041 {
+        @apply px-5 py-3 font-semibold;
+    }
+    .blade-style-042 {
+        @apply px-5 py-4;
+    }
+    .blade-style-043 {
+        @apply font-mono text-xs;
+    }
+    .blade-style-044 {
+        @apply mt-2 text-[11px] text-black/40;
+    }
+    .blade-style-045 {
+        @apply flex items-center gap-2;
+    }
+    .blade-style-046 {
+        @apply sr-only;
+    }
+    .blade-style-047 {
+        @apply w-20 rounded-lg border border-black/10 px-3 py-2;
+    }
+    .blade-style-048 {
+        @apply rounded-lg border border-black/10 bg-white px-2 py-2 text-xs;
+    }
+    .blade-style-049 {
+        @apply w-32 rounded-lg border border-black/10 px-2 py-2 text-xs;
+    }
+    .blade-style-050 {
+        @apply rounded-lg bg-roller-ink px-3 py-2 text-xs font-bold text-white hover:bg-roller-orange;
+    }
+    .blade-style-051 {
+        @apply border-t border-black/5 px-5 py-4 sm:px-6;
+    }
+    .blade-style-052 {
+        @apply px-6 py-8 text-sm text-black/45;
+    }
+    .blade-style-053 {
+        @apply flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6;
+    }
+    .blade-style-054 {
+        @apply text-sm font-semibold;
+    }
+    .blade-style-055 {
+        @apply font-normal text-black/45;
+    }
+    .blade-style-056 {
+        @apply text-right;
+    }
+    .blade-style-057 {
+        @apply mt-1 text-[11px] text-black/40;
+    }
+    .blade-style-058 {
+        @apply mt-7 space-y-4;
+    }
+    .blade-style-059 {
+        @apply rounded-2xl bg-white p-5 shadow-sm sm:p-6;
+    }
+    .blade-style-060 {
+        @apply flex flex-wrap items-start justify-between gap-4 border-b border-black/5 pb-4;
+    }
+    .blade-style-061 {
+        @apply flex flex-wrap items-center gap-3;
+    }
+    .blade-style-062 {
+        @apply font-black;
+    }
+    .blade-style-063 {
+        @apply mt-2 text-xs text-black/45;
+    }
+    .blade-style-064 {
+        @apply flex flex-wrap items-center gap-2;
+    }
+    .blade-style-065 {
+        @apply rounded-lg border border-black/10 bg-white px-3 py-2 text-sm;
+    }
+    .blade-style-066 {
+        @apply rounded-lg bg-roller-ink px-4 py-2 text-sm font-semibold text-white hover:bg-roller-orange;
+    }
+    .blade-style-067 {
+        @apply grid gap-6 pt-5 md:grid-cols-[1fr_1fr_auto];
+    }
+    .blade-style-068 {
+        @apply text-xs font-bold uppercase tracking-wider text-black/40;
+    }
+    .blade-style-069 {
+        @apply mt-2 font-semibold;
+    }
+    .blade-style-070 {
+        @apply mt-1 text-sm text-black/55;
+    }
+    .blade-style-071 {
+        @apply mt-2 whitespace-pre-line text-sm leading-6 text-black/55;
+    }
+    .blade-style-072 {
+        @apply mt-2 text-sm;
+    }
+    .blade-style-073 {
+        @apply font-semibold;
+    }
+    .blade-style-074 {
+        @apply mt-2 space-y-2;
+    }
+    .blade-style-075 {
+        @apply flex justify-between gap-3 text-sm;
+    }
+    .blade-style-076 {
+        @apply text-black/45;
+    }
+    .blade-style-077 {
+        @apply shrink-0 font-semibold;
+    }
+    .blade-style-078 {
+        @apply md:text-right;
+    }
+    .blade-style-079 {
+        @apply mt-2 text-lg font-black;
+    }
+    .blade-style-080 {
+        @apply rounded-2xl bg-white p-12 text-center text-sm text-black/50;
+    }
+    .blade-style-081 {
+        @apply mt-6;
+    }
+    .blade-style-082 {
+        @apply mx-auto max-w-md px-5 py-16 sm:py-24;
+    }
+    .blade-style-083 {
+        @apply rounded-[2rem] border border-black/10 bg-white p-7 shadow-sm sm:p-9;
+    }
+    .blade-style-084 {
+        @apply text-xs font-bold uppercase tracking-[0.16em] text-roller-orange;
+    }
+    .blade-style-085 {
+        @apply mt-9 text-xs font-bold uppercase tracking-[0.2em] text-black/45;
+    }
+    .blade-style-086 {
+        @apply mt-2 text-3xl font-black tracking-[-0.06em];
+    }
+    .blade-style-087 {
+        @apply mt-2 text-sm leading-6 text-black/55;
+    }
+    .blade-style-088 {
+        @apply mt-7 space-y-5;
+    }
+    .blade-style-089 {
+        @apply mb-2 block text-sm font-semibold;
+    }
+    .blade-style-090 {
+        @apply w-full rounded-xl border border-black/15 px-4 py-3 focus:border-roller-orange focus:outline-none;
+    }
+    .blade-style-091 {
+        @apply mt-1 text-sm;
+    }
+    .blade-style-092 {
+        @apply flex items-center gap-2 text-sm text-black/60;
+    }
+    .blade-style-093 {
+        @apply rounded border-black/20 text-roller-orange focus:ring-roller-orange;
+    }
+    .blade-style-094 {
+        @apply w-full rounded-full bg-roller-ink px-6 py-3.5 text-sm font-bold text-white transition hover:bg-roller-orange;
+    }
+    .blade-style-097 {
+        @apply min-h-screen bg-roller-admin-background text-roller-ink antialiased;
+    }
+    .blade-style-098 {
+        @apply bg-roller-ink text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col;
+    }
+    .blade-style-099 {
+        @apply flex items-center justify-between px-5 py-5 lg:px-7 lg:py-7;
+    }
+    .blade-style-100 {
+        @apply text-xl font-black tracking-[-0.08em];
+    }
+    .blade-style-101 {
+        @apply text-roller-orange;
+    }
+    .blade-style-102 {
+        @apply text-xs font-semibold text-white/55 hover:text-white lg:hidden;
+    }
+    .blade-style-103 {
+        @apply flex gap-2 overflow-x-auto px-4 pb-4 lg:flex-col lg:px-4;
+    }
+    .blade-style-104 {
+        @apply mt-auto hidden border-t border-white/10 px-6 py-5 lg:block;
+    }
+    .blade-style-105 {
+        @apply text-sm text-white/60 hover:text-white;
+    }
+    .blade-style-106 {
+        @apply lg:ml-64;
+    }
+    .blade-style-107 {
+        @apply flex items-center justify-between border-b border-black/5 bg-white px-5 py-4 sm:px-8;
+    }
+    .blade-style-108 {
+        @apply text-xs font-semibold uppercase tracking-[0.16em] text-black/40;
+    }
+    .blade-style-109 {
+        @apply mt-1 text-sm font-bold;
+    }
+    .blade-style-110 {
+        @apply rounded-full border border-black/10 px-4 py-2 text-sm font-semibold transition hover:border-roller-ink hover:bg-roller-ink hover:text-white;
+    }
+    .blade-style-111 {
+        @apply mx-auto max-w-7xl px-5 py-8 sm:px-8;
+    }
+    .blade-style-112 {
+        @apply mb-6 rounded-xl px-4 py-3 text-sm;
+    }
+    .blade-style-113 {
+        @apply bg-roller-paper text-roller-ink antialiased;
+    }
+    .blade-style-114 {
+        @apply sticky top-0 z-50 bg-roller-ink;
+    }
+    .blade-style-115 {
+        @apply mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-5 sm:px-8;
+    }
+    .blade-style-116 {
+        @apply shrink-0 text-2xl font-black tracking-[-0.08em] text-white sm:text-3xl;
+    }
+    .blade-style-117 {
+        @apply hidden items-center gap-8 text-sm font-semibold text-white md:flex;
+    }
+    .blade-style-118 {
+        @apply transition hover:text-roller-red;
+    }
+    .blade-style-119 {
+        @apply flex items-center gap-3;
+    }
+    .blade-style-120 {
+        @apply hidden text-sm font-semibold text-white transition hover:text-roller-red sm:inline;
+    }
+    .blade-style-121 {
+        @apply rounded-full border border-white px-4 py-2 text-sm font-bold text-white transition hover:border-roller-red hover:bg-roller-red hover:text-white;
+    }
+    .blade-style-122 {
+        @apply ml-1 text-roller-orange transition;
+    }
+    .blade-style-121:hover .blade-style-122 {
+        @apply text-white;
+    }
+    .blade-style-123 {
+        @apply mx-auto mt-5 max-w-7xl px-5 sm:px-8;
+    }
+    .blade-style-124 {
+        @apply rounded-xl px-4 py-3 text-sm;
+    }
+    .blade-style-125 {
+        @apply mt-20 bg-roller-ink text-white;
+    }
+    .blade-style-126 {
+        @apply mx-auto flex max-w-7xl flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-end md:justify-between;
+    }
+    .blade-style-127 {
+        @apply text-2xl font-black tracking-[-0.08em];
+    }
+    .blade-style-128 {
+        @apply mt-2 max-w-sm text-sm text-white/65;
+    }
+    .blade-style-129 {
+        @apply flex items-center gap-6 text-sm text-white/75;
+    }
+    .blade-style-130 {
+        @apply hover:text-white;
+    }
+    .blade-style-131 {
+        @apply mx-auto max-w-7xl px-5 py-10 sm:px-8;
+    }
+    .blade-style-132 {
+        @apply text-xs font-bold uppercase tracking-[0.2em] text-roller-orange;
+    }
+    .blade-style-133 {
+        @apply mt-2 text-4xl font-black tracking-[-0.07em];
+    }
+    .blade-style-134 {
+        @apply mt-8 rounded-[2rem] border border-black/10 bg-white p-10 text-center sm:p-16;
+    }
+    .blade-style-135 {
+        @apply text-2xl font-black;
+    }
+    .blade-style-136 {
+        @apply mt-2 text-black/55;
+    }
+    .blade-style-137 {
+        @apply mt-6 inline-flex rounded-full bg-roller-ink px-6 py-3 text-sm font-bold text-white hover:bg-roller-orange;
+    }
+    .blade-style-138 {
+        @apply mt-8 grid gap-8 lg:grid-cols-[1fr_360px];
+    }
+    .blade-style-139 {
+        @apply space-y-4;
+    }
+    .blade-style-140 {
+        @apply flex flex-col gap-5 rounded-2xl border border-black/10 bg-white p-4 sm:flex-row sm:items-center;
+    }
+    .blade-style-141 {
+        @apply grid h-28 w-full shrink-0 place-items-center rounded-xl bg-roller-sand sm:w-32;
+    }
+    .blade-style-142 {
+        @apply h-24 w-24 object-contain;
+    }
+    .blade-style-143 {
+        @apply flex-1;
+    }
+    .blade-style-144 {
+        @apply font-bold hover:text-roller-orange;
+    }
+    .blade-style-145 {
+        @apply mt-3 font-semibold;
+    }
+    .blade-style-146 {
+        @apply flex items-center justify-between gap-4 sm:justify-end;
+    }
+    .blade-style-147 {
+        @apply w-20 rounded-lg border border-black/15 px-3 py-2 text-center;
+    }
+    .blade-style-148 {
+        @apply rounded-lg border border-black/15 px-3 py-2 text-xs font-bold hover:bg-roller-paper;
+    }
+    .blade-style-149 {
+        @apply px-2 py-2 text-sm font-semibold text-black/45 hover:text-roller-red;
+    }
+    .blade-style-150 {
+        @apply h-fit rounded-2xl bg-roller-ink p-6 text-white;
+    }
+    .blade-style-151 {
+        @apply text-xl font-bold;
+    }
+    .blade-style-152 {
+        @apply mt-6 flex justify-between border-t border-white/15 pt-5 text-sm;
+    }
+    .blade-style-153 {
+        @apply text-white/65;
+    }
+    .blade-style-154 {
+        @apply mt-3 text-xs leading-5 text-white/50;
+    }
+    .blade-style-155 {
+        @apply mt-6 block rounded-full bg-roller-orange px-5 py-3.5 text-center text-sm font-bold text-white transition hover:bg-white hover:text-roller-ink;
+    }
+    .blade-style-156 {
+        @apply mt-4 block text-center text-sm text-white/60 hover:text-white;
+    }
+    .blade-style-157 {
+        @apply mt-8 rounded-2xl border border-black/10 bg-white p-8;
+    }
+    .blade-style-158 {
+        @apply mt-4 inline-block text-sm font-bold text-roller-orange;
+    }
+    .blade-style-159 {
+        @apply mt-8 grid gap-8 lg:grid-cols-[1fr_380px];
+    }
+    .blade-style-160 {
+        @apply space-y-5 rounded-2xl border border-black/10 bg-white p-6 sm:p-8;
+    }
+    .blade-style-161 {
+        @apply w-full rounded-full bg-roller-orange px-6 py-4 text-sm font-bold text-white transition hover:bg-roller-ink;
+    }
+    .blade-style-162 {
+        @apply text-center text-xs leading-5 text-black/45;
+    }
+    .blade-style-163 {
+        @apply h-fit rounded-2xl bg-roller-panel p-6;
+    }
+    .blade-style-164 {
+        @apply text-lg font-bold;
+    }
+    .blade-style-165 {
+        @apply mt-5 space-y-4;
+    }
+    .blade-style-166 {
+        @apply flex justify-between gap-4 text-sm;
+    }
+    .blade-style-167 {
+        @apply mt-1 text-black/55;
+    }
+    .blade-style-168 {
+        @apply mt-5 flex justify-between border-t border-black/10 pt-4 font-bold;
+    }
+    .blade-style-169 {
+        @apply mt-5 inline-block text-sm font-semibold text-black/55 hover:text-roller-ink;
+    }
+    .blade-style-170 {
+        @apply mx-auto grid max-w-7xl scroll-mt-24 gap-6 px-5 pb-16 pt-8 sm:px-8 sm:pt-12 lg:grid-cols-[1.15fr_.85fr];
+    }
+    .blade-style-171 {
+        @apply flex min-h-[430px] flex-col justify-between rounded-[2rem] bg-roller-orange p-7 text-white sm:p-10 lg:min-h-[530px];
+    }
+    .blade-style-172 {
+        @apply rounded-full border border-white/40 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em];
+    }
+    .blade-style-173 {
+        @apply text-sm font-bold;
+    }
+    .blade-style-174 {
+        @apply relative z-10 max-w-2xl;
+    }
+    .blade-style-175 {
+        @apply mb-4 text-sm font-bold uppercase tracking-[0.22em] text-white/75;
+    }
+    .blade-style-176 {
+        @apply max-w-2xl text-5xl font-black leading-[0.93] tracking-[-0.075em] sm:text-7xl;
+    }
+    .blade-style-177 {
+        @apply text-roller-ink;
+    }
+    .blade-style-178 {
+        @apply mt-6 max-w-md text-base leading-7 text-white/85;
+    }
+    .blade-style-179 {
+        @apply mt-8 inline-flex items-center gap-3 rounded-full bg-roller-ink px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-roller-ink;
+    }
+    .blade-style-180 {
+        @apply text-xs font-semibold uppercase tracking-[0.2em] text-white/70;
+    }
+    .blade-style-181 {
+        @apply relative min-h-[360px] overflow-hidden rounded-[2rem] bg-roller-warm-surface lg:min-h-[530px];
+    }
+    .blade-style-182 {
+        @apply absolute inset-0;
+    }
+    .blade-style-183 {
+        @apply absolute right-6 top-6 z-10 grid h-20 w-20 rotate-12 place-items-center rounded-full bg-roller-sunshine text-center text-xs font-black uppercase leading-tight text-roller-ink;
+    }
+    .blade-style-184 {
+        @apply absolute inset-0 m-auto h-[86%] w-[86%] -rotate-12 object-contain;
+    }
+    .blade-style-185 {
+        @apply absolute bottom-6 left-6 right-6 flex items-end justify-between border-t border-roller-ink/15 pt-4;
+    }
+    .blade-style-186 {
+        @apply text-xs font-bold uppercase tracking-[0.18em] text-black/45;
+    }
+    .blade-style-187 {
+        @apply mt-1 text-xl font-black tracking-tight;
+    }
+    .blade-style-188 {
+        @apply text-3xl;
+    }
+    .blade-style-189 {
+        @apply mx-auto grid max-w-7xl gap-5 px-5 pb-16 sm:px-8 md:grid-cols-3;
+    }
+    .blade-style-190 {
+        @apply rounded-2xl border border-black/10 bg-white p-5;
+    }
+    .blade-style-191 {
+        @apply text-2xl;
+    }
+    .blade-style-192 {
+        @apply mt-4 font-bold;
+    }
+    .blade-style-193 {
+        @apply mt-1 text-sm leading-6 text-black/55;
+    }
+    .blade-style-194 {
+        @apply mx-auto max-w-7xl scroll-mt-20 px-5 pb-8 sm:px-8;
+    }
+    .blade-style-195 {
+        @apply mb-7 flex flex-wrap items-end justify-between gap-4;
+    }
+    .blade-style-196 {
+        @apply text-sm text-black/50;
+    }
+    .blade-style-197 {
+        @apply rounded-3xl border border-dashed border-black/20 bg-white p-12 text-center;
+    }
+    .blade-style-198 {
+        @apply mt-2 text-sm text-black/55;
+    }
+    .blade-style-199 {
+        @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-4;
+    }
+    .blade-style-200 {
+        @apply mx-auto max-w-7xl scroll-mt-24 px-5 py-16 sm:px-8;
+    }
+    .blade-style-201 {
+        @apply flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-roller-sage p-7 sm:p-10 md:flex-row md:items-center;
+    }
+    .blade-style-202 {
+        @apply text-xs font-bold uppercase tracking-[0.2em] text-black/50;
+    }
+    .blade-style-203 {
+        @apply mt-2 max-w-xl text-3xl font-black tracking-[-0.06em];
+    }
+    .blade-style-204 {
+        @apply rounded-full bg-roller-ink px-6 py-3.5 text-sm font-bold text-white transition hover:bg-roller-orange;
+    }
+    .blade-style-205 {
+        @apply mx-auto max-w-3xl px-5 py-16 text-center sm:px-8;
+    }
+    .blade-style-206 {
+        @apply mx-auto grid h-20 w-20 place-items-center rounded-full bg-roller-sage text-4xl;
+    }
+    .blade-style-207 {
+        @apply mt-6 text-xs font-bold uppercase tracking-[0.2em] text-roller-orange;
+    }
+    .blade-style-208 {
+        @apply mt-2 text-4xl font-black tracking-[-0.07em] sm:text-5xl;
+    }
+    .blade-style-209 {
+        @apply mx-auto mt-4 max-w-xl leading-7 text-black/55;
+    }
+    .blade-style-210 {
+        @apply mt-8 rounded-2xl border border-black/10 bg-white p-6 text-left;
+    }
+    .blade-style-211 {
+        @apply flex flex-wrap items-start justify-between gap-3 border-b border-black/10 pb-4;
+    }
+    .blade-style-212 {
+        @apply text-xs font-bold uppercase tracking-widest text-black/45;
+    }
+    .blade-style-213 {
+        @apply mt-1 text-lg font-black;
+    }
+    .blade-style-214 {
+        @apply mt-5 space-y-3;
+    }
+    .blade-style-215 {
+        @apply mt-7 inline-flex rounded-full bg-roller-ink px-6 py-3.5 text-sm font-bold text-white hover:bg-roller-orange;
+    }
+    .blade-style-216 {
+        @apply mx-auto max-w-7xl px-5 pb-16 pt-7 sm:px-8 sm:pt-10;
+    }
+    .blade-style-217 {
+        @apply mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-black/45;
+    }
+    .blade-style-218 {
+        @apply hover:text-roller-orange;
+    }
+    .blade-style-219 {
+        @apply grid items-start gap-6 lg:grid-cols-12;
+    }
+    .blade-style-220 {
+        @apply lg:col-span-5;
+    }
+    .blade-style-221 {
+        @apply relative grid min-h-[390px] place-items-center overflow-hidden rounded-2xl bg-roller-cool-surface sm:min-h-[540px];
+    }
+    .blade-style-222 {
+        @apply absolute left-5 top-5 rounded-md bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.17em] text-roller-ink;
+    }
+    .blade-style-223 {
+        @apply relative h-full max-h-[540px] w-full object-cover;
+    }
+    .blade-style-224 {
+        @apply relative h-[82%] w-[82%] object-contain;
+    }
+    .blade-style-225 {
+        @apply absolute bottom-5 right-5 rounded-md bg-white/90 px-3 py-1.5 text-[10px] font-semibold tracking-wide text-black/50;
+    }
+    .blade-style-226 {
+        @apply mt-3 grid grid-cols-4 gap-3;
+    }
+    .blade-style-227 {
+        @apply grid aspect-square place-items-center rounded-xl border-2 border-roller-orange bg-roller-cool-surface;
+    }
+    .blade-style-228 {
+        @apply h-[80%] w-[80%] object-contain;
+    }
+    .blade-style-229 {
+        @apply col-span-3 flex flex-col justify-center rounded-xl bg-roller-cool-surface px-4 py-3;
+    }
+    .blade-style-230 {
+        @apply text-xs font-bold uppercase tracking-[0.13em] text-black/45;
+    }
+    .blade-style-231 {
+        @apply mt-1 text-sm font-semibold;
+    }
+    .blade-style-232 {
+        @apply lg:col-span-4 lg:px-3 lg:py-3;
+    }
+    .blade-style-233 {
+        @apply rounded-md bg-roller-success-surface px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-roller-success;
+    }
+    .blade-style-234 {
+        @apply text-xs font-semibold text-roller-success;
+    }
+    .blade-style-235 {
+        @apply mr-1;
+    }
+    .blade-style-236 {
+        @apply text-xs font-semibold text-roller-red;
+    }
+    .blade-style-237 {
+        @apply mt-5 text-xs font-bold uppercase tracking-[0.2em] text-roller-orange;
+    }
+    .blade-style-238 {
+        @apply mt-2 text-4xl font-semibold leading-tight tracking-[-0.055em] sm:text-5xl;
+    }
+    .blade-style-239 {
+        @apply mt-4 text-2xl font-bold tracking-tight;
+    }
+    .blade-style-240 {
+        @apply mt-5 text-sm leading-7 text-black/60;
+    }
+    .blade-style-241 {
+        @apply mt-7 border-t border-black/10 pt-6;
+    }
+    .blade-style-242 {
+        @apply flex items-center justify-between gap-3;
+    }
+    .blade-style-243 {
+        @apply text-xs font-semibold text-black underline underline-offset-2;
+    }
+    .blade-style-244 {
+        @apply mt-3 flex flex-wrap gap-2;
+    }
+    .blade-style-245 {
+        @apply text-[10px] font-normal no-underline;
+    }
+    .blade-style-246 {
+        @apply mt-3 space-y-3 text-sm text-black/60;
+    }
+    .blade-style-247 {
+        @apply flex gap-2;
+    }
+    .blade-style-248 {
+        @apply font-bold text-roller-orange;
+    }
+    .blade-style-249 {
+        @apply rounded-2xl border border-black/10 bg-white p-5 sm:p-6 lg:sticky lg:top-6 lg:col-span-3;
+    }
+    .blade-style-250 {
+        @apply text-lg font-bold tracking-tight;
+    }
+    .blade-style-251 {
+        @apply grid h-8 w-8 place-items-center rounded-full bg-roller-cool-surface text-sm;
+    }
+    .blade-style-252 {
+        @apply mt-5 flex items-start justify-between gap-3 border-b border-black/10 pb-4;
+    }
+    .blade-style-253 {
+        @apply text-xs font-semibold text-black/45;
+    }
+    .blade-style-254 {
+        @apply mt-5;
+    }
+    .blade-style-255 {
+        @apply mb-2 block text-xs font-bold uppercase tracking-widest text-black/50;
+    }
+    .blade-style-256 {
+        @apply w-full rounded-lg border border-black/15 bg-white px-3 py-3 text-sm focus:border-roller-orange focus:outline-none;
+    }
+    .blade-style-257 {
+        @apply mt-4;
+    }
+    .blade-style-258 {
+        @apply w-24 rounded-lg border border-black/15 px-3 py-2.5 text-sm focus:border-roller-orange focus:outline-none;
+    }
+    .blade-style-259 {
+        @apply mt-5 flex items-center justify-between border-t border-black/10 pt-4 text-sm;
+    }
+    .blade-style-260 {
+        @apply text-black/55;
+    }
+    .blade-style-261 {
+        @apply mt-2 text-[11px] leading-5 text-black/45;
+    }
+    .blade-style-262 {
+        @apply mt-5 w-full rounded-lg bg-roller-orange px-4 py-3.5 text-sm font-bold text-white transition hover:bg-roller-ink disabled:cursor-not-allowed disabled:bg-black/40;
+    }
+    .blade-style-263 {
+        @apply ml-1;
+    }
+    .blade-style-264 {
+        @apply mt-4 flex items-center justify-center gap-2 rounded-lg border border-black/10 px-4 py-3 text-sm font-semibold transition hover:border-roller-orange hover:text-roller-orange;
+    }
+    .blade-style-265 {
+        @apply mt-4 text-center text-[11px] leading-5 text-black/40;
+    }
+}

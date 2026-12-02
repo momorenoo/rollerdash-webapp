@@ -1,0 +1,149 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Product;
+use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    use WithoutModelEvents;
+
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        if (! app()->environment(['local', 'testing'])) {
+            return;
+        }
+
+        $admin = User::firstOrCreate(
+            ['email' => 'admin@rollerdash.test'],
+            ['name' => 'Rollerdash Admin', 'password' => 'password'],
+        );
+        $admin->forceFill(['is_admin' => true])->save();
+
+        $products = [
+            // boots
+            [
+                'name' => 'Boots Cityrun Cristal 30% Carbon',
+                'slug' => 'boots-cityrun-cristal',
+                'tagline' => 'Lebih cepat, tetap kontrol.',
+                'description' => 'Boots inline skate Cityrun Cristal dengan konstruksi 30% carbon dan mounting 165mm untuk keseimbangan kenyamanan dan respons.',
+                'category' => 'Boots Inline Skate',
+                'price' => 5600000,
+                'image_path' => 'images/boots/ctr-cristal.png',
+                'colors' => ['Black', 'Pink', 'Silver'],
+                'sizes' => ['29/190mm mt. 165mm', '30/195mm mt. 165mm', '31.5/200mm mt. 165mm'],
+            ],
+            [
+                'name' => 'Boots Cityrun Vulcan 100% Carbon',
+                'slug' => 'boots-cityrun-vulcan',
+                'tagline' => 'Lincah buat keliling kota.',
+                'description' => 'Introducing the NEW CITYRUN 2025 Step up your game with the latest boots from #cityrunskate !',
+                'category' => 'Boots Inline Skate',
+                'price' => 10912500,
+                'image_path' => 'images/boots/ctr-vulcan.png',
+                'colors' => ['Black', 'White'],
+                'sizes' => ['255mm', '260mm'],
+            ],
+            [
+                'name' => 'Boots Sugatti Phantom S0 100% Carbon',
+                'slug' => 'boots-sugatti-phantom',
+                'tagline' => 'Mulai seru dari langkah pertama.',
+                'description' => 'Boots full 100% carbon ringan dan kaku untuk transfer tenaga maksimal saat sprint maupun jarak jauh.',
+                'category' => 'Boots Inline Skate',
+                'price' => 16850000,
+                'image_path' => 'images/boots/sugatti-phantom.png',
+                'colors' => ['Putih', 'Hitam', 'Pink'],
+                'sizes' => ['255mm', '260mm', '270mm'],
+            ],
+            [
+                'name' => 'Boots Sugatti Teana S3 50% Carbon',
+                'slug' => 'boots-sugatti-teana',
+                'tagline' => 'Classic look, smooth roll.',
+                'description' => 'Boots 50% carbon dengan desain ergonomis untuk latihan rutin maupun kompetisi menengah.',
+                'category' => 'Boots Inline Skate',
+                'price' => 7162500,
+                'image_path' => 'images/boots/sugatti-teana.png',
+                'colors' => ['Biru', 'Hitam', 'Pink'],
+                'sizes' => ['255mm', '260mm', '270mm'],
+            ],
+            // wheels
+            [
+                'name' => 'Junk Wheels Killer',
+                'slug' => 'wheels-junk-killer',
+                'tagline' => 'Lebih cepat, tetap kontrol.',
+                'description' => 'Killer Junk merupakan seri terbaru dari Junk Wheels USA. Memiliki hub atau bagian center yang lebih stiff dari Junk Wheels Road Reaper, dan bagian yang lebih di upgrade dari seri sebelumnya, agar memiliki rolling yang lebih cepat',
+                'category' => 'Wheels Inline Skate',
+                'price' => 5287500,
+                'image_path' => 'images/wheels/junk-killer.png',
+                'colors' => ['Firm', 'XFirm', 'XXFirm'],
+                'sizes' => ['80mm', '90mm', '100mm', '110mm'],
+            ],
+            [
+                'name' => 'Junk Wheels Road Reaper',
+                'slug' => 'wheels-junk-roadreaper',
+                'tagline' => 'Lebih cepat, tetap kontrol.',
+                'description' => 'Road Reaper Junk merupakan seri terbaru dari Junk Wheels USA. Memiliki hub atau bagian center yang lebih stiff dari Junk Wheels Road Reaper, dan bagian yang lebih di upgrade dari seri sebelumnya, agar memiliki rolling yang lebih cepat',
+                'category' => 'Wheels Inline Skate',
+                'price' => 5225000,
+                'image_path' => 'images/wheels/junk-roadreaper.png',
+                'colors' => ['Firm', 'XFirm', 'XXFirm'],
+                'sizes' => ['80mm', '90mm', '100mm', '110mm'],
+            ],
+            [
+                'name' => 'MPC Enigma',
+                'slug' => 'wheels-mpc-enigma',
+                'tagline' => 'Lebih cepat, tetap kontrol.',
+                'description' => 'Meet MPCs most advanced breakthrough, Enigma. Reimagined from the ground up, Enigma has been engineered with the latest technologies in wheel construction and polyurethane formulation. Enigma has been designed to meet the stringent requirements of the worlds elite skaters.',
+                'category' => 'Wheels Inline Skate',
+                'price' => 4350000,
+                'image_path' => 'images/wheels/mpc-enigma.png',
+                'colors' => ['Firm', 'XFirm', 'XXFirm'],
+                'sizes' => ['80mm', '90mm', '100mm', '110mm']
+            ],
+            [
+                'name' => 'MPC Black Magic',
+                'slug' => 'wheels-mpc-blackmagic',
+                'tagline' => 'Lebih cepat, tetap kontrol.',
+                'description' => 'MPC Black Magic adalah formulasi MPC terbaik yang pernah ada, yang menawarkan karakteristik grip, roll dan keausan yang sangat baik dalam Black Turbo hub yang lebih kaku. Tanpa toleransi cacat dan tuntutan untuk lebih unggul, Anda dapat mengandalkan MPC BlackMagic untuk performa yang sangat konsisten, di mana pun balapan berikutnya.',
+                'category' => 'Wheels Inline Skate',
+                'price' => 3287500,
+                'image_path' => 'images/wheels/mpc-blackmagic.png',
+                'colors' => ['Firm', 'XFirm', 'XXFirm'],
+                'sizes' => ['80mm', '90mm', '100mm', '110mm']
+            ],
+        ];
+
+        foreach ($products as $index => $item) {
+            $colors = $item['colors'];
+            $sizes = $item['sizes'];
+            unset($item['colors'], $item['sizes']);
+
+            $product = Product::updateOrCreate(
+                ['slug' => $item['slug']],
+                $item + ['is_active' => true],
+            );
+
+            $variantCounter = 1;
+            foreach ($colors as $color) {
+                foreach ($sizes as $size) {
+                    $product->variants()->updateOrCreate(
+                        ['sku' => sprintf('RD-BOOT-%02d-%02d', $index + 1, $variantCounter)],
+                        [
+                            'size' => $size,
+                            'color' => $color,
+                            'stock' => 4 + ($variantCounter % 4),
+                            'low_stock_threshold' => 3,
+                        ],
+                    );
+                    $variantCounter++;
+                }
+            }
+        }
+    }
+}
