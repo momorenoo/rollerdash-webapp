@@ -4,7 +4,7 @@
 
 - Rollerdash is a Laravel webstore and small-store operations dashboard.
 - Backend: PHP 8.3 and Laravel 13 (`composer.json`).
-- Frontend: Blade, Vite, Tailwind CSS 4, and DaisyUI 5 (`package.json`). Existing screens primarily use Tailwind utilities; follow that pattern.
+- Frontend: Blade, Vite, Tailwind CSS 4, and DaisyUI 5 (`package.json`). Keep styling in `resources/css/app.css`; Blade markup uses semantic classes, not inline styles or Tailwind utility classes.
 - The default local database is SQLite. Tests use an in-memory SQLite database.
 - This project currently uses server-rendered pages; do not introduce a frontend framework or dependencies without approval.
 
@@ -39,7 +39,7 @@
 - Keep state-changing web forms CSRF-protected (`@csrf`) and pass only validated input to write operations.
 - Protect inventory and order invariants with transactions/row locks where already used; add feature tests for request-level behavior.
 - Keep storefront and admin Blade layouts separate. Reuse existing product-card and layout patterns before adding new components.
-- Tailwind is v4: keep `@import 'tailwindcss'` and `@theme` configuration in `resources/css/app.css`; do not add a Tailwind v3 config or deprecated utilities.
+- Tailwind is v4: keep `@import 'tailwindcss'` and `@theme` configuration in `resources/css/app.css`; use semantic Blade classes and define their styles in that file. Keep the red (`#ff0108`), white (`#f9fffe`), and black (`#000000`) palette in `:root`; do not add a Tailwind v3 config or deprecated utilities.
 - Run `vendor/bin/pint --format agent` after editing PHP, and use Artisan generators with `--no-interaction` for new Laravel files.
 - Avoid unrelated fixes, speculative abstractions, and new dependencies without approval.
 
@@ -53,3 +53,10 @@
 - Seed sample catalog only in local/testing: `php artisan db:seed`
 
 Run the narrowest relevant tests first; run the frontend build after changing Blade/CSS/JS used by Vite.
+
+## Handoff notes — 2026-12-03
+
+- Storefront styling has been extracted to `resources/css/app.css`; the store navbar is sticky, black, and uses white links with red hover styling.
+- Product cards share `resources/views/components/product-card.blade.php`. Each product image comes from `image_path`, relative to `storage/app/public` (for example, `products/junior.png`); an empty path uses `public/assets/boots/ctr-vulcan.png`.
+- The sample seeder currently leaves `image_path` empty, so seeded products all show the fallback image. There is no admin image-upload form yet; separate card components are not needed.
+- Last recorded validation: `npm run build` succeeded and `php artisan test --compact` passed (12 tests, 46 assertions).
