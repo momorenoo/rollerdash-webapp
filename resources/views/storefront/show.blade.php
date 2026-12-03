@@ -4,12 +4,30 @@
 
 @section('content')
     @php
-        $variantLabel = match ($product->category) {
-            'Wheels' => 'Pilih diameter & kekerasan',
-            'Frames' => 'Pilih ukuran & warna frame',
-            'Helmets' => 'Pilih ukuran & warna helm',
+        $isWheels = str_contains(strtolower($product->category), 'wheels');
+
+        $primaryLabel = match (true) {
+            str_contains(strtolower($product->category), 'frames') => 'Pilih warna frame',
+            str_contains(strtolower($product->category), 'helmets') => 'Pilih warna helm',
+            default => 'Pilih warna',
+        };
+
+        $secondaryLabel = match (true) {
+            str_contains(strtolower($product->category), 'frames') => 'Pilih ukuran frame',
+            str_contains(strtolower($product->category), 'helmets') => 'Pilih ukuran helm',
             default => 'Pilih ukuran',
         };
+
+        $uniqueColors = $product->variants->pluck('color')->unique()->values();
+        $uniqueSizes = $product->variants->pluck('size')->unique()->values();
+
+        $variantsJson = $product->variants->map(fn ($v) => [
+            'id' => $v->id,
+            'color' => $v->color,
+            'size' => $v->size,
+            'stock' => $v->stock,
+            'price' => $v->effective_price,
+        ])->values();
     @endphp
 
     <section class="blade-style-216">
@@ -45,7 +63,7 @@
                 </div>
             </div>
 
-            {{-- Kolom Tengah: Info & Pilihan Varian Grid 2 Kolom --}}
+            {{-- Kolom Tengah: Info & Pilihan Varian --}}
             <div class="blade-style-232">
                 <div class="blade-style-064">
                     <span class="blade-style-233">Rollerdash pick</span>
@@ -60,30 +78,78 @@
                 <p id="main-price-display" class="blade-style-239">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
                 <p class="blade-style-240">{{ $product->description }}</p>
 
-                <div class="blade-style-241">
-                    <div class="blade-style-242">
-                        <h2 class="blade-style-173">{{ $variantLabel }}</h2>
-                    </div>
+                <div class="blade-style-241 space-y-4" id="variant-selector">
+                    @if ($isWheels)
+                        {{-- Khusus Wheels: Ukuran dulu, baru Kekerasan --}}
+                        <div>
+                            <h2 class="blade-style-173">Pilih ukuran</h2>
+                            <div class="mt-2.5 flex flex-wrap gap-2" id="size-options">
+                                @foreach ($uniqueSizes as $size)
+                                    <button
+                                        type="button"
+                                        data-size="{{ $size }}"
+                                        class="size-btn cursor-pointer rounded-xl border border-black/15 bg-white px-4 py-2 text-xs font-bold text-roller-ink transition hover:border-roller-orange"
+                                    >
+                                        {{ $size }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
 
-                    {{-- Grid 2 kolom menyamping agar tidak memanjang ke bawah --}}
-                    <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2" id="variant-selector">
-                        @foreach ($product->variants as $variant)
-                            @php($inStock = $variant->stock > 0)
-                            <button
-                                type="button"
-                                data-variant-id="{{ $variant->id }}"
-                                data-variant-label="{{ $variant->size }} · {{ $variant->color }}"
-                                data-variant-stock="{{ $variant->stock }}"
-                                data-variant-price="{{ $variant->effective_price }}"
-                                @disabled(! $inStock)
-                                class="variant-btn flex items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs transition {{ $inStock ? 'cursor-pointer border-black/15 bg-white hover:border-roller-orange' : 'cursor-not-allowed border-black/10 bg-stone-100 opacity-50' }}"
-                            >
-                                <span class="font-bold text-roller-ink">{{ $variant->size }}</span>
-                                <span class="ml-2 shrink-0 text-[11px] font-medium text-black/55">{{ $variant->color }}</span>
-                            </button>
-                        @endforeach
-                    </div>
-                    <p id="variant-error" class="mt-2 hidden text-xs font-semibold text-roller-red">Silakan pilih ukuran/varian terlebih dahulu sebelum menambah ke keranjang.</p>
+                        <div>
+                            <h2 class="blade-style-173">Pilih kekerasan</h2>
+                            <div class="mt-2.5 flex flex-wrap gap-2" id="color-options">
+                                @foreach ($uniqueColors as $color)
+                                    <button
+                                        type="button"
+                                        data-color="{{ $color }}"
+                                        class="color-btn cursor-pointer rounded-xl border border-black/15 bg-white px-4 py-2 text-xs font-bold text-roller-ink transition hover:border-roller-orange"
+                                    >
+                                        {{ $color }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <p id="variant-error" class="hidden text-xs font-semibold text-roller-red">
+                            Silakan pilih ukuran dan kekerasan terlebih dahulu sebelum menambah ke keranjang.
+                        </p>
+                    @else
+                        {{-- Boots, Frames, Helmets: Warna dulu, baru Ukuran --}}
+                        <div>
+                            <h2 class="blade-style-173">{{ $primaryLabel }}</h2>
+                            <div class="mt-2.5 flex flex-wrap gap-2" id="color-options">
+                                @foreach ($uniqueColors as $color)
+                                    <button
+                                        type="button"
+                                        data-color="{{ $color }}"
+                                        class="color-btn cursor-pointer rounded-xl border border-black/15 bg-white px-4 py-2 text-xs font-bold text-roller-ink transition hover:border-roller-orange"
+                                    >
+                                        {{ $color }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <div>
+                            <h2 class="blade-style-173">{{ $secondaryLabel }}</h2>
+                            <div class="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2" id="size-options">
+                                @foreach ($uniqueSizes as $size)
+                                    <button
+                                        type="button"
+                                        data-size="{{ $size }}"
+                                        class="size-btn cursor-pointer rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-left text-xs font-bold text-roller-ink transition hover:border-roller-orange"
+                                    >
+                                        {{ $size }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <p id="variant-error" class="hidden text-xs font-semibold text-roller-red">
+                            Silakan pilih warna dan ukuran terlebih dahulu sebelum menambah ke keranjang.
+                        </p>
+                    @endif
                 </div>
 
                 <div class="blade-style-241">
@@ -96,7 +162,7 @@
                 </div>
             </div>
 
-            {{-- Kolom Kanan: Rincian Order (Tanpa Dropdown) --}}
+            {{-- Kolom Kanan: Rincian Order --}}
             <aside class="product-order-shadow blade-style-249">
                 <div class="blade-style-009">
                     <h2 class="blade-style-250">Rincian order</h2>
@@ -131,7 +197,10 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const buttons = document.querySelectorAll('.variant-btn');
+            const variants = @json($variantsJson);
+            const isWheels = @json($isWheels);
+            const colorBtns = document.querySelectorAll('.color-btn');
+            const sizeBtns = document.querySelectorAll('.size-btn');
             const hiddenInput = document.getElementById('selected-variant-id');
             const summaryText = document.getElementById('selected-variant-summary');
             const errorText = document.getElementById('variant-error');
@@ -141,6 +210,8 @@
             const orderUnitPrice = document.getElementById('order-unit-price');
             const subtotalDisplay = document.getElementById('subtotal-display');
 
+            let selectedColor = null;
+            let selectedSize = null;
             let currentPrice = {{ (int) $product->price }};
 
             const formatRupiah = (angka) => 'Rp ' + angka.toLocaleString('id-ID');
@@ -152,30 +223,77 @@
                 subtotalDisplay.textContent = formatRupiah(currentPrice * qty);
             };
 
-            buttons.forEach((btn) => {
+            const setActiveStyle = (buttons, activeBtn) => {
+                buttons.forEach((b) => {
+                    b.classList.remove('border-roller-orange', 'bg-roller-orange/10', 'ring-1', 'ring-roller-orange');
+                    b.classList.add('border-black/15', 'bg-white');
+                });
+                if (activeBtn) {
+                    activeBtn.classList.remove('border-black/15', 'bg-white');
+                    activeBtn.classList.add('border-roller-orange', 'bg-roller-orange/10', 'ring-1', 'ring-roller-orange');
+                }
+            };
+
+            const syncAvailabilityAndVariant = () => {
+                sizeBtns.forEach((btn) => {
+                    const sizeVal = btn.dataset.size;
+                    const matching = variants.filter((v) => v.size === sizeVal && (!selectedColor || v.color === selectedColor));
+                    const hasStock = matching.some((v) => v.stock > 0);
+
+                    btn.disabled = !hasStock;
+                    btn.classList.toggle('opacity-40', !hasStock);
+                    btn.classList.toggle('cursor-not-allowed', !hasStock);
+                    btn.classList.toggle('bg-stone-100', !hasStock);
+
+                    if (!hasStock && selectedSize === sizeVal) {
+                        selectedSize = null;
+                        setActiveStyle(sizeBtns, null);
+                    }
+                });
+
+                if (selectedColor && selectedSize) {
+                    const match = variants.find((v) => v.color === selectedColor && v.size === selectedSize && v.stock > 0);
+                    if (match) {
+                        hiddenInput.value = match.id;
+                        summaryText.textContent = `${match.size} · ${match.color} (Stok: ${match.stock})`;
+                        errorText.classList.add('hidden');
+                        currentPrice = parseInt(match.price, 10);
+                        updateAllPrices();
+                        return;
+                    }
+                }
+
+                hiddenInput.value = '';
+                if (selectedColor && !selectedSize) {
+                    summaryText.textContent = isWheels
+                        ? `Kekerasan: ${selectedColor} — pilih ukuran`
+                        : `Warna: ${selectedColor} — pilih ukuran`;
+                } else if (!selectedColor && selectedSize) {
+                    summaryText.textContent = isWheels
+                        ? `Ukuran: ${selectedSize} — pilih kekerasan`
+                        : `Ukuran: ${selectedSize} — pilih warna`;
+                } else {
+                    summaryText.textContent = 'Belum ada varian dipilih';
+                }
+            };
+
+            colorBtns.forEach((btn) => {
                 btn.addEventListener('click', () => {
-                    // Reset style semua tombol
-                    buttons.forEach((b) => {
-                        b.classList.remove('border-roller-orange', 'bg-roller-orange/10', 'ring-1', 'ring-roller-orange');
-                        b.classList.add('border-black/15', 'bg-white');
-                    });
-
-                    // Tandai tombol aktif
-                    btn.classList.remove('border-black/15', 'bg-white');
-                    btn.classList.add('border-roller-orange', 'bg-roller-orange/10', 'ring-1', 'ring-roller-orange');
-
-                    // Isi input hidden & update ringkasan di Rincian Order
-                    hiddenInput.value = btn.dataset.variantId;
-                    summaryText.textContent = `${btn.dataset.variantLabel} (Stok: ${btn.dataset.variantStock})`;
-                    errorText.classList.add('hidden');
-
-                    // Update harga sesuai varian yang dipilih
-                    currentPrice = parseInt(btn.dataset.variantPrice, 10);
-                    updateAllPrices();
+                    selectedColor = btn.dataset.color;
+                    setActiveStyle(colorBtns, btn);
+                    syncAvailabilityAndVariant();
                 });
             });
 
-            // Validasi jika user klik Tambah ke keranjang sebelum memilih varian
+            sizeBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    if (btn.disabled) return;
+                    selectedSize = btn.dataset.size;
+                    setActiveStyle(sizeBtns, btn);
+                    syncAvailabilityAndVariant();
+                });
+            });
+
             form.addEventListener('submit', (e) => {
                 if (!hiddenInput.value) {
                     e.preventDefault();
@@ -184,8 +302,8 @@
                 }
             });
 
-            // Update otomatis subtotal saat jumlah diubah
             qtyInput.addEventListener('input', updateAllPrices);
+            syncAvailabilityAndVariant();
         });
     </script>
 @endsection
