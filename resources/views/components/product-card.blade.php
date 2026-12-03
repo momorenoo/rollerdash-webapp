@@ -1,22 +1,28 @@
 @props(['product'])
 
-<article class="group overflow-hidden rounded-[1.5rem] border border-black/10 bg-white">
-    <a class="relative block aspect-[4/3] overflow-hidden bg-roller-sand" href="{{ route('products.show', $product) }}">
-        <div class="product-card-glow absolute inset-0"></div>
+<article class="product-card" data-product-category="{{ $product->category }}">
+    <a class="product-card__media" href="{{ route('products.show', $product) }}" aria-label="View {{ $product->name }}">
+        <div class="product-card__studio-light" aria-hidden="true"></div>
         @if ($product->image_path)
-            <img class="h-full w-full object-cover transition duration-500 group-hover:scale-105" src="{{ asset($product->image_path) }}" alt="{{ $product->name }}">
+            <img class="product-card__image product-card__image--cover" src="{{ asset($product->image_path) }}" alt="{{ $product->name }}">
         @else
-            <img class="absolute inset-0 m-auto h-[82%] w-[82%] object-contain transition duration-500 group-hover:scale-105" src="{{ asset('images/roller-skate.svg') }}" alt="">
+            <img class="product-card__image product-card__image--contain" src="{{ asset('images/roller-skate.svg') }}" alt="">
         @endif
-        <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em]">{{ $product->category }}</span>
+        <span class="product-card__category">{{ $product->category }}</span>
+        @if ($product->variants->isNotEmpty())
+            <span class="product-card__stock product-card__stock--available" aria-label="In stock">
+                <span aria-hidden="true"></span>In stock
+            </span>
+        @else
+            <span class="product-card__stock product-card__stock--unavailable" aria-label="Out of stock">
+                <span aria-hidden="true"></span>Sold out
+            </span>
+        @endif
     </a>
-    <div class="p-5">
-        <div class="flex items-start justify-between gap-3">
-            <div>
-                <a class="font-bold tracking-tight hover:text-roller-orange" href="{{ route('products.show', $product) }}">{{ $product->name }}</a>
-                <p class="mt-1 text-sm text-black/55">{{ $product->tagline }}</p>
-            </div>
-            <p class="shrink-0 text-sm font-bold">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
+    <div class="product-card__footer">
+        <div class="product-card__details">
+            <a class="product-card__name" href="{{ route('products.show', $product) }}">{{ $product->name }}</a>
+            <p class="product-card__price">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
         </div>
     </div>
 </article>

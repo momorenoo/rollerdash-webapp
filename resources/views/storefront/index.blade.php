@@ -40,37 +40,48 @@
 
     <section id="story" class="storefront-features" aria-label="Tentang Rollerdash">
         <article class="storefront-feature">
-            <span aria-hidden="true">↗</span>
+            <span class="storefront-feature__icon" aria-hidden="true">↗</span>
             <h2>Find your flow</h2>
             <p>Pilih gear yang bikin kamu nyaman bergerak dengan cara sendiri.</p>
         </article>
         <article class="storefront-feature">
-            <span aria-hidden="true">✳</span>
+            <span class="storefront-feature__icon" aria-hidden="true">✳</span>
             <h2>Built for every level</h2>
             <p>Dari first timer sampai yang sudah hafal setiap spot.</p>
         </article>
         <article class="storefront-feature">
-            <span aria-hidden="true">♡</span>
+            <span class="storefront-feature__icon" aria-hidden="true">♡</span>
             <h2>Skate community first</h2>
             <p>Kami percaya ride terbaik adalah ride yang dibagi bareng.</p>
         </article>
     </section>
 
-    <section id="shop" class="blade-style-194">
-        <div class="blade-style-195">
-            <div>
-                <p class="blade-style-132">The good stuff</p>
-                <h2 class="blade-style-003">Pick your ride.</h2>
+    <section id="shop" class="storefront-catalog">
+        <div class="storefront-catalog__header">
+            <div class="storefront-catalog__title-group">
+                <p class="storefront-catalog__eyebrow"><span aria-hidden="true"></span>THE GOOD STUFF</p>
+                <h2>Pick your ride.</h2>
             </div>
-            <span class="blade-style-196">{{ $products->count() }} items to get rolling</span>
+            <div class="storefront-catalog__controls">
+                @unless ($products->isEmpty())
+                    <div class="storefront-catalog__filters" role="group" aria-label="Filter products by category">
+                        <button class="storefront-filter-pill" type="button" data-product-filter="all" aria-pressed="true">All</button>
+                        <button class="storefront-filter-pill" type="button" data-product-filter="boots" aria-pressed="false">Boots</button>
+                        <button class="storefront-filter-pill" type="button" data-product-filter="wheels" aria-pressed="false">Wheels</button>
+                        <button class="storefront-filter-pill" type="button" data-product-filter="frames" aria-pressed="false">Frames</button>
+                        <button class="storefront-filter-pill" type="button" data-product-filter="helmets" aria-pressed="false">Helmets</button>
+                    </div>
+                @endunless
+                <p class="storefront-catalog__count" data-product-count role="status" aria-live="polite">{{ $products->count() }} items to get rolling</p>
+            </div>
         </div>
         @if ($products->isEmpty())
-            <div class="blade-style-197">
-                <p class="blade-style-151">Koleksi sedang disiapkan.</p>
-                <p class="blade-style-198">Cek lagi sebentar ya.</p>
+            <div class="storefront-catalog__empty">
+                <p>Koleksi sedang disiapkan.</p>
+                <p>Cek lagi sebentar ya.</p>
             </div>
         @else
-            <div class="blade-style-199">
+            <div class="storefront-catalog__grid" data-product-catalog>
                 @foreach ($products as $product)
                     <x-product-card :product="$product" />
                 @endforeach
@@ -78,13 +89,19 @@
         @endif
     </section>
 
-    <section id="contact" class="blade-style-200">
-        <div class="blade-style-201">
-            <div>
-                <p class="blade-style-202">Still got questions?</p>
-                <h2 class="blade-style-203">Your skate people are one DM away.</h2>
+    <section id="contact" class="storefront-contact">
+        <div class="storefront-contact__banner">
+            <div class="storefront-contact__copy">
+                <p class="storefront-contact__eyebrow">Still got questions?</p>
+                <h2>Your skate people are one DM away.</h2>
+                <p class="storefront-contact__description">Konsultasi ukuran boot, setup frame, sampai rekomendasi wheel langsung dengan tim Rollerdash.</p>
             </div>
-            <a class="blade-style-204" href="https://www.instagram.com/rollerdash" target="_blank" rel="noreferrer">Chat on Instagram ↗</a>
+            <div class="storefront-contact__actions">
+                <a class="storefront-contact__primary" href="https://www.instagram.com/rollerdash" target="_blank" rel="noreferrer">
+                    Chat on Instagram <span aria-hidden="true">↗</span>
+                </a>
+                <a class="storefront-contact__secondary" href="#shop">Explore Gear <span aria-hidden="true">↑</span></a>
+            </div>
         </div>
     </section>
 @endsection

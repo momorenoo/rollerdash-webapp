@@ -42,65 +42,60 @@
         ])->values();
     @endphp
 
-    <section class="blade-style-216">
-        <nav class="blade-style-217" aria-label="Breadcrumb">
-            <a class="blade-style-218" href="{{ route('storefront.index') }}">Shop</a>
+    <section class="product-show">
+        <nav class="product-show__breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ route('storefront.index') }}">Shop</a>
             <span aria-hidden="true">/</span>
-            <a class="blade-style-218" href="{{ route('storefront.index') }}#shop">{{ $product->category }}</a>
+            <a href="{{ route('storefront.index') }}#shop">{{ $product->category }}</a>
             <span aria-hidden="true">/</span>
-            <span class="blade-style-177">{{ $product->name }}</span>
+            <span aria-current="page">{{ $product->name }}</span>
         </nav>
 
-        <div class="blade-style-219">
-            {{-- Kolom Kiri: Gambar Produk --}}
-            <div class="blade-style-220">
-                <div class="blade-style-221">
-                    <div class="product-detail-glow blade-style-182"></div>
-                    <span class="blade-style-222">{{ $product->category }}</span>
+        <div class="product-show__layout">
+            <div class="product-show__gallery">
+                <div class="product-show__media">
+                    <div class="product-show__glow" aria-hidden="true"></div>
+                    <span class="product-show__category">{{ $product->category }}</span>
                     @if ($product->image_path)
-                        <img class="blade-style-223" src="{{ asset($product->image_path) }}" alt="{{ $product->name }}">
+                        <img class="product-show__image" src="{{ asset($product->image_path) }}" alt="{{ $product->name }}">
                     @else
-                        <img class="roller-skate-shadow blade-style-224" src="{{ asset('images/roller-skate.svg') }}" alt="Ilustrasi {{ $product->name }}">
+                        <img class="product-show__image product-show__image--fallback roller-skate-shadow" src="{{ asset('images/roller-skate.svg') }}" alt="Ilustrasi {{ $product->name }}">
                     @endif
-                    <span class="blade-style-225">ROLLERDASH · PRODUCT VIEW</span>
+                    <span class="product-show__mark">ROLLERDASH · PRODUCT VIEW</span>
                 </div>
-                <div class="blade-style-226" aria-label="Product details">
-                    <div class="blade-style-227">
-                        <img class="blade-style-228" src="{{ $product->image_path ? asset($product->image_path) : asset('images/roller-skate.svg') }}" alt="">
-                    </div>
-                    <div class="blade-style-229">
-                        <p class="blade-style-230">Made to keep you moving</p>
-                        <p class="blade-style-231">{{ $product->tagline }}</p>
+                <div class="product-show__note">
+                    <span class="product-show__note-icon" aria-hidden="true">✳</span>
+                    <div>
+                        <p class="product-show__note-title">Made to keep you moving</p>
+                        <p class="product-show__note-copy">{{ $product->tagline }}</p>
                     </div>
                 </div>
             </div>
 
-            {{-- Kolom Tengah: Info & Pilihan Varian --}}
-            <div class="blade-style-232">
-                <div class="blade-style-064">
-                    <span class="blade-style-233">Rollerdash pick</span>
+            <div class="product-show__details">
+                <div class="product-show__meta">
+                    <span class="product-show__eyebrow">THE GOOD STUFF</span>
                     @if ($product->variants->where('stock', '>', 0)->isNotEmpty())
-                        <span class="blade-style-234"><span class="blade-style-235">●</span> Ready to roll</span>
+                        <span class="product-show__availability product-show__availability--available"><span aria-hidden="true"></span>Ready to roll</span>
                     @else
-                        <span class="blade-style-236"><span class="blade-style-235">●</span> Sold out</span>
+                        <span class="product-show__availability product-show__availability--unavailable"><span aria-hidden="true"></span>Sold out</span>
                     @endif
                 </div>
-                <p class="blade-style-237">{{ $product->tagline }}</p>
-                <h1 class="blade-style-238">{{ $product->name }}</h1>
-                <p id="main-price-display" class="blade-style-239">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
-                <p class="blade-style-240">{{ $product->description }}</p>
+                <h1 class="product-show__title">{{ $product->name }}</h1>
+                <p id="main-price-display" class="product-show__price">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
+                <p class="product-show__description">{{ $product->description }}</p>
 
-                <div class="blade-style-241 space-y-4" id="variant-selector">
+                <div class="product-show__variants" id="variant-selector">
                     @if ($isWheels)
-                        {{-- Khusus Wheels: Ukuran dulu, baru Kekerasan (jika ada) --}}
-                        <div>
-                            <h2 class="blade-style-173">Pilih ukuran</h2>
-                            <div class="mt-2.5 flex flex-wrap gap-2" id="size-options">
+                        <div class="product-show__variant-group">
+                            <h2 class="product-show__section-title">Pilih ukuran</h2>
+                            <div class="product-show__options" id="size-options">
                                 @foreach ($uniqueSizes as $size)
                                     <button
                                         type="button"
                                         data-size="{{ $size }}"
-                                        class="size-btn cursor-pointer rounded-xl border border-black/15 bg-white px-4 py-2 text-xs font-bold text-roller-ink transition hover:border-roller-orange"
+                                        class="product-show__option size-btn"
+                                        aria-pressed="false"
                                     >
                                         {{ $size }}
                                     </button>
@@ -109,14 +104,15 @@
                         </div>
 
                         @if ($hasColorOptions)
-                            <div>
-                                <h2 class="blade-style-173">Pilih kekerasan</h2>
-                                <div class="mt-2.5 flex flex-wrap gap-2" id="color-options">
+                            <div class="product-show__variant-group">
+                                <h2 class="product-show__section-title">Pilih kekerasan</h2>
+                                <div class="product-show__options" id="color-options">
                                     @foreach ($uniqueColors as $color)
                                         <button
                                             type="button"
                                             data-color="{{ $color }}"
-                                            class="color-btn cursor-pointer rounded-xl border border-black/15 bg-white px-4 py-2 text-xs font-bold text-roller-ink transition hover:border-roller-orange"
+                                            class="product-show__option color-btn"
+                                            aria-pressed="false"
                                         >
                                             {{ $color }}
                                         </button>
@@ -125,20 +121,20 @@
                             </div>
                         @endif
 
-                        <p id="variant-error" class="hidden text-xs font-semibold text-roller-red">
+                        <p id="variant-error" class="product-show__error hidden">
                             {{ $hasColorOptions ? 'Silakan pilih ukuran dan kekerasan terlebih dahulu sebelum menambah ke keranjang.' : 'Silakan pilih ukuran terlebih dahulu sebelum menambah ke keranjang.' }}
                         </p>
                     @else
-                        {{-- Boots, Frames, Helmets: Warna tampil hanya jika tersedia --}}
                         @if ($hasColorOptions)
-                            <div>
-                                <h2 class="blade-style-173">{{ $primaryLabel }}</h2>
-                                <div class="mt-2.5 flex flex-wrap gap-2" id="color-options">
+                            <div class="product-show__variant-group">
+                                <h2 class="product-show__section-title">{{ $primaryLabel }}</h2>
+                                <div class="product-show__options" id="color-options">
                                     @foreach ($uniqueColors as $color)
                                         <button
                                             type="button"
                                             data-color="{{ $color }}"
-                                            class="color-btn cursor-pointer rounded-xl border border-black/15 bg-white px-4 py-2 text-xs font-bold text-roller-ink transition hover:border-roller-orange"
+                                            class="product-show__option color-btn"
+                                            aria-pressed="false"
                                         >
                                             {{ $color }}
                                         </button>
@@ -147,14 +143,15 @@
                             </div>
                         @endif
 
-                        <div>
-                            <h2 class="blade-style-173">{{ $secondaryLabel }}</h2>
-                            <div class="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2" id="size-options">
+                        <div class="product-show__variant-group">
+                            <h2 class="product-show__section-title">{{ $secondaryLabel }}</h2>
+                            <div class="product-show__options product-show__options--sizes" id="size-options">
                                 @foreach ($uniqueSizes as $size)
                                     <button
                                         type="button"
                                         data-size="{{ $size }}"
-                                        class="size-btn cursor-pointer rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-left text-xs font-bold text-roller-ink transition hover:border-roller-orange"
+                                        class="product-show__option size-btn"
+                                        aria-pressed="false"
                                     >
                                         {{ $size }}
                                     </button>
@@ -162,50 +159,50 @@
                             </div>
                         </div>
 
-                        <p id="variant-error" class="hidden text-xs font-semibold text-roller-red">
+                        <p id="variant-error" class="product-show__error hidden">
                             {{ $hasColorOptions ? 'Silakan pilih warna dan ukuran terlebih dahulu sebelum menambah ke keranjang.' : 'Silakan pilih ukuran terlebih dahulu sebelum menambah ke keranjang.' }}
                         </p>
                     @endif
                 </div>
 
-                <div class="blade-style-241">
-                    <h2 class="blade-style-173">Why Rollerdash?</h2>
-                    <ul class="blade-style-246">
-                        <li class="blade-style-247"><span class="blade-style-248">✓</span>Barang dicek sebelum dikirim</li>
-                        <li class="blade-style-247"><span class="blade-style-248">✓</span>Konfirmasi ukuran dan stok langsung dengan tim</li>
-                        <li class="blade-style-247"><span class="blade-style-248">✓</span>Pembayaran dikonfirmasi manual setelah order</li>
+                <div class="product-show__assurances">
+                    <h2 class="product-show__section-title">Why Rollerdash?</h2>
+                    <ul>
+                        <li><span aria-hidden="true">✓</span>Barang dicek sebelum dikirim</li>
+                        <li><span aria-hidden="true">✓</span>Konfirmasi ukuran dan stok langsung dengan tim</li>
+                        <li><span aria-hidden="true">✓</span>Pembayaran dikonfirmasi manual setelah order</li>
                     </ul>
                 </div>
             </div>
 
-            {{-- Kolom Kanan: Rincian Order --}}
-            <aside class="product-order-shadow blade-style-249">
-                <div class="blade-style-009">
-                    <h2 class="blade-style-250">Rincian order</h2>
-                </div>
-                <div class="blade-style-252">
+            <aside class="product-show__order">
+                <header class="product-show__order-header">
+                    <p class="product-show__order-eyebrow">YOUR NEXT RIDE</p>
+                    <h2>Rincian order</h2>
+                </header>
+                <div class="product-show__summary">
                     <div>
-                        <p class="blade-style-253">Produk</p>
-                        <p class="blade-style-109">{{ $product->name }}</p>
-                        <p id="selected-variant-summary" class="mt-1 text-xs font-semibold text-roller-orange">Belum ada varian dipilih</p>
+                        <p class="product-show__summary-label">Produk</p>
+                        <p class="product-show__summary-name">{{ $product->name }}</p>
+                        <p id="selected-variant-summary" class="product-show__selected-variant">Belum ada varian dipilih</p>
                     </div>
-                    <span id="order-unit-price" class="blade-style-173">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
+                    <span id="order-unit-price" class="product-show__unit-price">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
                 </div>
 
-                <form id="add-to-cart-form" class="blade-style-254" method="POST" action="{{ route('cart.items.store') }}">
+                <form id="add-to-cart-form" class="product-show__form" method="POST" action="{{ route('cart.items.store') }}">
                     @csrf
                     <input type="hidden" id="selected-variant-id" name="variant_id" value="" required>
 
-                    <div class="blade-style-257">
-                        <label class="blade-style-255" for="quantity">Jumlah</label>
-                        <input class="blade-style-258" id="quantity" type="number" name="quantity" value="1" min="1" max="20" required>
+                    <div class="product-show__quantity">
+                        <label for="quantity">Jumlah</label>
+                        <input id="quantity" type="number" name="quantity" value="1" min="1" max="20" required>
                     </div>
-                    <div class="blade-style-259">
-                        <span class="blade-style-260">Subtotal produk</span>
-                        <span id="subtotal-display" class="blade-style-023">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
+                    <div class="product-show__subtotal">
+                        <span>Subtotal produk</span>
+                        <span id="subtotal-display">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
                     </div>
-                    <p class="blade-style-261">Ongkir dan pembayaran dikonfirmasi setelah tim menerima order.</p>
-                    <button class="blade-style-262" type="submit" @disabled($product->variants->where('stock', '>', 0)->isEmpty())>Tambah ke keranjang <span class="blade-style-263">→</span></button>
+                    <p class="product-show__note-text">Ongkir dan pembayaran dikonfirmasi setelah tim menerima order.</p>
+                    <button class="product-show__submit" type="submit" @disabled($product->variants->where('stock', '>', 0)->isEmpty())>Tambah ke keranjang</button>
                 </form>
             </aside>
         </div>
@@ -241,14 +238,11 @@
             };
 
             const setActiveStyle = (buttons, activeBtn) => {
-                buttons.forEach((b) => {
-                    b.classList.remove('border-roller-orange', 'bg-roller-orange/10', 'ring-1', 'ring-roller-orange');
-                    b.classList.add('border-black/15', 'bg-white');
+                buttons.forEach((button) => {
+                    const isActive = button === activeBtn;
+                    button.classList.toggle('is-active', isActive);
+                    button.setAttribute('aria-pressed', String(isActive));
                 });
-                if (activeBtn) {
-                    activeBtn.classList.remove('border-black/15', 'bg-white');
-                    activeBtn.classList.add('border-roller-orange', 'bg-roller-orange/10', 'ring-1', 'ring-roller-orange');
-                }
             };
 
             const syncAvailabilityAndVariant = () => {
@@ -258,9 +252,7 @@
                     const hasStock = matching.some((v) => v.stock > 0);
 
                     btn.disabled = !hasStock;
-                    btn.classList.toggle('opacity-40', !hasStock);
-                    btn.classList.toggle('cursor-not-allowed', !hasStock);
-                    btn.classList.toggle('bg-stone-100', !hasStock);
+                    btn.classList.toggle('is-unavailable', !hasStock);
 
                     if (!hasStock && selectedSize === sizeVal) {
                         selectedSize = null;
