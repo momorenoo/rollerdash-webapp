@@ -18,12 +18,24 @@
             default => 'Pilih ukuran',
         };
 
-        $uniqueColors = $product->variants->pluck('color')->unique()->values();
-        $uniqueSizes = $product->variants->pluck('size')->unique()->values();
+        // Filter nilai kosong/null agar tidak muncul tombol kosong
+        $uniqueColors = $product->variants
+            ->pluck('color')
+            ->filter(fn ($c) => filled($c) && strtolower(trim($c)) !== 'standard')
+            ->unique()
+            ->values();
+
+        $uniqueSizes = $product->variants
+            ->pluck('size')
+            ->filter(fn ($s) => filled($s))
+            ->unique()
+            ->values();
+
+        $hasColorOptions = $uniqueColors->isNotEmpty();
 
         $variantsJson = $product->variants->map(fn ($v) => [
             'id' => $v->id,
-            'color' => $v->color,
+            'color' => filled($v->color) && strtolower(trim($v->color)) !== 'standard' ? $v->color : '',
             'size' => $v->size,
             'stock' => $v->stock,
             'price' => $v->effective_price,
@@ -80,7 +92,7 @@
 
                 <div class="blade-style-241 space-y-4" id="variant-selector">
                     @if ($isWheels)
-                        {{-- Khusus Wheels: Ukuran dulu, baru Kekerasan --}}
+                        {{-- Khusus Wheels: Ukuran dulu, baru Kekerasan (jika ada) --}}
                         <div>
                             <h2 class="blade-style-173">Pilih ukuran</h2>
                             <div class="mt-2.5 flex flex-wrap gap-2" id="size-options">
@@ -96,40 +108,44 @@
                             </div>
                         </div>
 
-                        <div>
-                            <h2 class="blade-style-173">Pilih kekerasan</h2>
-                            <div class="mt-2.5 flex flex-wrap gap-2" id="color-options">
-                                @foreach ($uniqueColors as $color)
-                                    <button
-                                        type="button"
-                                        data-color="{{ $color }}"
-                                        class="color-btn cursor-pointer rounded-xl border border-black/15 bg-white px-4 py-2 text-xs font-bold text-roller-ink transition hover:border-roller-orange"
-                                    >
-                                        {{ $color }}
-                                    </button>
-                                @endforeach
+                        @if ($hasColorOptions)
+                            <div>
+                                <h2 class="blade-style-173">Pilih kekerasan</h2>
+                                <div class="mt-2.5 flex flex-wrap gap-2" id="color-options">
+                                    @foreach ($uniqueColors as $color)
+                                        <button
+                                            type="button"
+                                            data-color="{{ $color }}"
+                                            class="color-btn cursor-pointer rounded-xl border border-black/15 bg-white px-4 py-2 text-xs font-bold text-roller-ink transition hover:border-roller-orange"
+                                        >
+                                            {{ $color }}
+                                        </button>
+                                    @endforeach
+                                </div>
                             </div>
-                        </div>
+                        @endif
 
                         <p id="variant-error" class="hidden text-xs font-semibold text-roller-red">
-                            Silakan pilih ukuran dan kekerasan terlebih dahulu sebelum menambah ke keranjang.
+                            {{ $hasColorOptions ? 'Silakan pilih ukuran dan kekerasan terlebih dahulu sebelum menambah ke keranjang.' : 'Silakan pilih ukuran terlebih dahulu sebelum menambah ke keranjang.' }}
                         </p>
                     @else
-                        {{-- Boots, Frames, Helmets: Warna dulu, baru Ukuran --}}
-                        <div>
-                            <h2 class="blade-style-173">{{ $primaryLabel }}</h2>
-                            <div class="mt-2.5 flex flex-wrap gap-2" id="color-options">
-                                @foreach ($uniqueColors as $color)
-                                    <button
-                                        type="button"
-                                        data-color="{{ $color }}"
-                                        class="color-btn cursor-pointer rounded-xl border border-black/15 bg-white px-4 py-2 text-xs font-bold text-roller-ink transition hover:border-roller-orange"
-                                    >
-                                        {{ $color }}
-                                    </button>
-                                @endforeach
+                        {{-- Boots, Frames, Helmets: Warna tampil hanya jika tersedia --}}
+                        @if ($hasColorOptions)
+                            <div>
+                                <h2 class="blade-style-173">{{ $primaryLabel }}</h2>
+                                <div class="mt-2.5 flex flex-wrap gap-2" id="color-options">
+                                    @foreach ($uniqueColors as $color)
+                                        <button
+                                            type="button"
+                                            data-color="{{ $color }}"
+                                            class="color-btn cursor-pointer rounded-xl border border-black/15 bg-white px-4 py-2 text-xs font-bold text-roller-ink transition hover:border-roller-orange"
+                                        >
+                                            {{ $color }}
+                                        </button>
+                                    @endforeach
+                                </div>
                             </div>
-                        </div>
+                        @endif
 
                         <div>
                             <h2 class="blade-style-173">{{ $secondaryLabel }}</h2>
@@ -147,7 +163,7 @@
                         </div>
 
                         <p id="variant-error" class="hidden text-xs font-semibold text-roller-red">
-                            Silakan pilih warna dan ukuran terlebih dahulu sebelum menambah ke keranjang.
+                            {{ $hasColorOptions ? 'Silakan pilih warna dan ukuran terlebih dahulu sebelum menambah ke keranjang.' : 'Silakan pilih ukuran terlebih dahulu sebelum menambah ke keranjang.' }}
                         </p>
                     @endif
                 </div>
@@ -199,6 +215,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             const variants = @json($variantsJson);
             const isWheels = @json($isWheels);
+            const hasColorOptions = @json($hasColorOptions);
             const colorBtns = document.querySelectorAll('.color-btn');
             const sizeBtns = document.querySelectorAll('.size-btn');
             const hiddenInput = document.getElementById('selected-variant-id');
@@ -210,7 +227,7 @@
             const orderUnitPrice = document.getElementById('order-unit-price');
             const subtotalDisplay = document.getElementById('subtotal-display');
 
-            let selectedColor = null;
+            let selectedColor = hasColorOptions ? null : '';
             let selectedSize = null;
             let currentPrice = {{ (int) $product->price }};
 
@@ -237,7 +254,7 @@
             const syncAvailabilityAndVariant = () => {
                 sizeBtns.forEach((btn) => {
                     const sizeVal = btn.dataset.size;
-                    const matching = variants.filter((v) => v.size === sizeVal && (!selectedColor || v.color === selectedColor));
+                    const matching = variants.filter((v) => v.size === sizeVal && (!hasColorOptions || !selectedColor || v.color === selectedColor));
                     const hasStock = matching.some((v) => v.stock > 0);
 
                     btn.disabled = !hasStock;
@@ -251,11 +268,19 @@
                     }
                 });
 
-                if (selectedColor && selectedSize) {
-                    const match = variants.find((v) => v.color === selectedColor && v.size === selectedSize && v.stock > 0);
+                const isReady = hasColorOptions ? (selectedColor && selectedSize) : Boolean(selectedSize);
+
+                if (isReady) {
+                    const match = variants.find((v) =>
+                        (!hasColorOptions || v.color === selectedColor) &&
+                        v.size === selectedSize &&
+                        v.stock > 0
+                    );
                     if (match) {
                         hiddenInput.value = match.id;
-                        summaryText.textContent = `${match.size} · ${match.color} (Stok: ${match.stock})`;
+                        summaryText.textContent = match.color
+                            ? `${match.size} · ${match.color} (Stok: ${match.stock})`
+                            : `${match.size} (Stok: ${match.stock})`;
                         errorText.classList.add('hidden');
                         currentPrice = parseInt(match.price, 10);
                         updateAllPrices();
@@ -264,11 +289,11 @@
                 }
 
                 hiddenInput.value = '';
-                if (selectedColor && !selectedSize) {
+                if (hasColorOptions && selectedColor && !selectedSize) {
                     summaryText.textContent = isWheels
                         ? `Kekerasan: ${selectedColor} — pilih ukuran`
                         : `Warna: ${selectedColor} — pilih ukuran`;
-                } else if (!selectedColor && selectedSize) {
+                } else if (hasColorOptions && !selectedColor && selectedSize) {
                     summaryText.textContent = isWheels
                         ? `Ukuran: ${selectedSize} — pilih kekerasan`
                         : `Ukuran: ${selectedSize} — pilih warna`;
