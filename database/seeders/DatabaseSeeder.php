@@ -117,6 +117,51 @@ class DatabaseSeeder extends Seeder
                 'colors' => ['Firm', 'XFirm', 'XXFirm'],
                 'sizes' => ['80mm', '90mm', '100mm', '110mm']
             ],
+            [
+                'name' => 'Frame IS Pegasus Ultrasonic 4x110mm',
+                'slug' => 'frame-pegasus-ultra',
+                'tagline' => 'Lebih cepat, tetap kontrol.',
+                'description' => 'Frame Pegasus Ultrasonic untuk Speed Skate',
+                'category' => 'Frames Inline Skate',
+                'price' => 15600000,
+                'image_path' => 'images/frames/frame-pegasus-ultra.png',
+                'colors' => ['Ultra +', 'Ultra T', 'Ultra V'],
+                'sizes' => ['', '', '', '']
+            ],
+            [
+                'name' => 'Frame IS Pegasus Alumunium',
+                'slug' => 'frame-pegasus-alu',
+                'tagline' => 'Lebih cepat, tetap kontrol.',
+                'description' => 'Cocok digunakan untuk skater pemula yang baru beralih dari kelas standar ke kelas speed, atau pun untuk yang sudah mahir dan baru naik dari kelas standar pemula. Frame sangat ringan dan mudah untuk adaptasi. Bentuk frame ergonomis. Menjadi andalan beberapa atlet inline skate di Indonesia dan sudah terbukti dan teruji sesuai standar internasional. Original Made in Korea',
+                'category' => 'Frames Inline Skate',
+                'price' => 8412500,
+                'image_path' => 'images/frames/frame-pegasus-alu.png',
+                'colors' => ['Grey', 'Purple', 'Green', 'Dark Grey'],
+                'sizes' => ['90mm-11inch', '100mm-12inch', '100mm-12.6inch', '100mm-12.8inch', '110mm-13inch', 'HILo-12.8inch double mounting']
+            ],
+            [
+                'name' => 'Frame Sugatti GT-RX Light',
+                'slug' => 'frame-sugatti-gtrx-light',
+                'tagline' => 'Lebih cepat, tetap kontrol.',
+                'description' => 'GT-RX Lightweight: This design is suitable for athletes who like a light feeling. With theguarantee of the strength ofthe frames, it will not lose the ability to continue sliding dueto lightness and retain the ability to push.',
+                'category' => 'Frames Inline Skate',
+                'price' => 9975000,
+                'image_path' => 'images/frames/frame-sugatti-gtrx-light.png',
+                'colors' => ['Tech Pink', 'Light Green', 'Light Pink', 'Power Green', 'Power Silver', 'Tech Green', 'Power Pink'],
+                'sizes' => ['100mm', '110mm', 'HILo 3x110 1x100']
+            ],
+            [
+                'name' => 'Frame Canariam ZX Dual Plus',
+                'slug' => 'frame-canariam-dual',
+                'tagline' => 'Lebih cepat, tetap kontrol.',
+                'description' => 'The Canariam ZX Dual Plus is a high-performance frame designed for speed skating. It features a dual mounting system that allows for both 3x110mm and 1x100mm wheel configurations, providing versatility for different skating styles and preferences. The frame is constructed from lightweight yet durable materials, ensuring optimal performance and stability during races.',
+                'category' => 'Frames Inline Skate',
+                'price' => 3725000,
+                'image_path' => 'images/frames/frame-canariam-dual.png',
+                'colors' => ['', '', '', '', '', '', ''],
+                'sizes' => ['4x90/3x110', '4x100/3x125']
+            ],
+
         ];
 
         foreach ($products as $index => $item) {
