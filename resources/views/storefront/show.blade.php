@@ -3,6 +3,15 @@
 @section('title', $product->name.' — Rollerdash')
 
 @section('content')
+    @php
+        $variantLabel = match ($product->category) {
+            'Wheels' => 'Pilih diameter & kekerasan',
+            'Frames' => 'Pilih ukuran & warna frame',
+            'Helmets' => 'Pilih ukuran & warna helm',
+            default => 'Pilih ukuran',
+        };
+    @endphp
+
     <section class="blade-style-216">
         <nav class="blade-style-217" aria-label="Breadcrumb">
             <a class="blade-style-218" href="{{ route('storefront.index') }}">Shop</a>
@@ -13,6 +22,7 @@
         </nav>
 
         <div class="blade-style-219">
+            {{-- Kolom Kiri: Gambar Produk --}}
             <div class="blade-style-220">
                 <div class="blade-style-221">
                     <div class="product-detail-glow blade-style-182"></div>
@@ -26,7 +36,8 @@
                 </div>
                 <div class="blade-style-226" aria-label="Product details">
                     <div class="blade-style-227">
-                    <img class="blade-style-228" src="{{ $product->image_path ? asset($product->image_path) : asset('images/roller-skate.svg') }}" alt="">                    </div>
+                        <img class="blade-style-228" src="{{ $product->image_path ? asset($product->image_path) : asset('images/roller-skate.svg') }}" alt="">
+                    </div>
                     <div class="blade-style-229">
                         <p class="blade-style-230">Made to keep you moving</p>
                         <p class="blade-style-231">{{ $product->tagline }}</p>
@@ -34,6 +45,7 @@
                 </div>
             </div>
 
+            {{-- Kolom Tengah: Info & Pilihan Varian Grid 2 Kolom --}}
             <div class="blade-style-232">
                 <div class="blade-style-064">
                     <span class="blade-style-233">Rollerdash pick</span>
@@ -50,16 +62,27 @@
 
                 <div class="blade-style-241">
                     <div class="blade-style-242">
-                        <h2 class="blade-style-173">Pilih ukuran</h2>
+                        <h2 class="blade-style-173">{{ $variantLabel }}</h2>
                     </div>
-                    <div class="blade-style-244">
+
+                    {{-- Grid 2 kolom menyamping agar tidak memanjang ke bawah --}}
+                    <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2" id="variant-selector">
                         @foreach ($product->variants as $variant)
                             @php($inStock = $variant->stock > 0)
-                            <span class="product-variant {{ $inStock ? 'product-variant--available' : 'product-variant--unavailable' }}">
-                                {{ $variant->size }} <span class="blade-style-245">{{ $variant->color }}</span>
-                            </span>
+                            <button
+                                type="button"
+                                data-variant-id="{{ $variant->id }}"
+                                data-variant-label="{{ $variant->size }} · {{ $variant->color }}"
+                                data-variant-stock="{{ $variant->stock }}"
+                                @disabled(! $inStock)
+                                class="variant-btn flex items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs transition {{ $inStock ? 'cursor-pointer border-black/15 bg-white hover:border-roller-orange' : 'cursor-not-allowed border-black/10 bg-stone-100 opacity-50' }}"
+                            >
+                                <span class="font-bold text-roller-ink">{{ $variant->size }}</span>
+                                <span class="ml-2 shrink-0 text-[11px] font-medium text-black/55">{{ $variant->color }}</span>
+                            </button>
                         @endforeach
                     </div>
+                    <p id="variant-error" class="mt-2 hidden text-xs font-semibold text-roller-red">Silakan pilih ukuran/varian terlebih dahulu sebelum menambah ke keranjang.</p>
                 </div>
 
                 <div class="blade-style-241">
@@ -72,49 +95,84 @@
                 </div>
             </div>
 
+            {{-- Kolom Kanan: Rincian Order (Tanpa Dropdown) --}}
             <aside class="product-order-shadow blade-style-249">
                 <div class="blade-style-009">
                     <h2 class="blade-style-250">Rincian order</h2>
-                    <span class="blade-style-251">⌁</span>
                 </div>
                 <div class="blade-style-252">
                     <div>
                         <p class="blade-style-253">Produk</p>
                         <p class="blade-style-109">{{ $product->name }}</p>
+                        <p id="selected-variant-summary" class="mt-1 text-xs font-semibold text-roller-orange">Belum ada varian dipilih</p>
                     </div>
                     <span class="blade-style-173">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
                 </div>
 
-                <form class="blade-style-254" method="POST" action="{{ route('cart.items.store') }}">
+                <form id="add-to-cart-form" class="blade-style-254" method="POST" action="{{ route('cart.items.store') }}">
                     @csrf
-                    <div>
-                        <label class="blade-style-255" for="variant">Ukuran & warna</label>
-                        <select class="blade-style-256" id="variant" name="variant_id" required>
-                            <option value="">Pilih varian</option>
-                            @foreach ($product->variants as $variant)
-                                <option value="{{ $variant->id }}" @disabled($variant->stock < 1)>
-                                    EU {{ $variant->size }} · {{ $variant->color }} · {{ $variant->stock > 0 ? $variant->stock.' tersedia' : 'Habis' }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+                    <input type="hidden" id="selected-variant-id" name="variant_id" value="" required>
+
                     <div class="blade-style-257">
                         <label class="blade-style-255" for="quantity">Jumlah</label>
                         <input class="blade-style-258" id="quantity" type="number" name="quantity" value="1" min="1" max="20" required>
                     </div>
                     <div class="blade-style-259">
                         <span class="blade-style-260">Subtotal produk</span>
-                        <span class="blade-style-023">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
+                        <span id="subtotal-display" class="blade-style-023">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
                     </div>
                     <p class="blade-style-261">Ongkir dan pembayaran dikonfirmasi setelah tim menerima order.</p>
                     <button class="blade-style-262" type="submit" @disabled($product->variants->where('stock', '>', 0)->isEmpty())>Tambah ke keranjang <span class="blade-style-263">→</span></button>
                 </form>
-
-                <a class="blade-style-264" href="https://www.instagram.com/rollerdash" target="_blank" rel="noreferrer">
-                    Chat via Instagram <span>↗</span>
-                </a>
-                <p class="blade-style-265">Order online · konfirmasi manual oleh Rollerdash</p>
             </aside>
         </div>
     </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.variant-btn');
+            const hiddenInput = document.getElementById('selected-variant-id');
+            const summaryText = document.getElementById('selected-variant-summary');
+            const errorText = document.getElementById('variant-error');
+            const form = document.getElementById('add-to-cart-form');
+            const qtyInput = document.getElementById('quantity');
+            const subtotalDisplay = document.getElementById('subtotal-display');
+            const unitPrice = {{ (int) $product->price }};
+
+            buttons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    // Reset style semua tombol
+                    buttons.forEach((b) => {
+                        b.classList.remove('border-roller-orange', 'bg-roller-orange/10', 'ring-1', 'ring-roller-orange');
+                        b.classList.add('border-black/15', 'bg-white');
+                    });
+
+                    // Tandai tombol aktif
+                    btn.classList.remove('border-black/15', 'bg-white');
+                    btn.classList.add('border-roller-orange', 'bg-roller-orange/10', 'ring-1', 'ring-roller-orange');
+
+                    // Isi input hidden & update ringkasan di Rincian Order
+                    hiddenInput.value = btn.dataset.variantId;
+                    summaryText.textContent = `${btn.dataset.variantLabel} (Stok: ${btn.dataset.variantStock})`;
+                    errorText.classList.add('hidden');
+                });
+            });
+
+            // Validasi jika user klik Tambah ke keranjang sebelum memilih varian
+            form.addEventListener('submit', (e) => {
+                if (!hiddenInput.value) {
+                    e.preventDefault();
+                    errorText.classList.remove('hidden');
+                    document.getElementById('variant-selector').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+
+            // Update otomatis subtotal saat jumlah diubah
+            qtyInput.addEventListener('input', () => {
+                const qty = Math.max(1, parseInt(qtyInput.value || '1', 10));
+                const total = unitPrice * qty;
+                subtotalDisplay.textContent = 'Rp ' + total.toLocaleString('id-ID');
+            });
+        });
+    </script>
 @endsection
