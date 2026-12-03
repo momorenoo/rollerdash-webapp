@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['product_id', 'sku', 'size', 'color', 'stock', 'low_stock_threshold'])]
+#[Fillable(['product_id', 'sku', 'size', 'color', 'price', 'stock', 'low_stock_threshold'])]
 class ProductVariant extends Model
 {
     /** @use HasFactory<ProductVariantFactory> */
@@ -18,9 +18,15 @@ class ProductVariant extends Model
     protected function casts(): array
     {
         return [
+            'price' => 'integer',
             'stock' => 'integer',
             'low_stock_threshold' => 'integer',
         ];
+    }
+
+    public function getEffectivePriceAttribute(): int
+    {
+        return (int) ($this->price ?? $this->product->price);
     }
 
     public function product(): BelongsTo

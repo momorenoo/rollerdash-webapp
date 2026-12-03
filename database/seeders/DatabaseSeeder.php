@@ -126,7 +126,12 @@ class DatabaseSeeder extends Seeder
                 'price' => 15600000,
                 'image_path' => 'images/frames/frame-pegasus-ultra.png',
                 'colors' => ['Ultra +', 'Ultra T', 'Ultra V'],
-                'sizes' => ['', '', '', '']
+                'sizes' => ['', '', '', ''],
+                'variant_prices' => [
+                    'Ultra +' => 15600000,
+                    'Ultra T' => 15600000,
+                    'Ultra V' => 15600000,
+                ]
             ],
             [
                 'name' => 'Frame IS Pegasus Alumunium',
@@ -137,7 +142,15 @@ class DatabaseSeeder extends Seeder
                 'price' => 8412500,
                 'image_path' => 'images/frames/frame-pegasus-alu.png',
                 'colors' => ['Grey', 'Purple', 'Green', 'Dark Grey'],
-                'sizes' => ['90mm-11inch', '100mm-12inch', '100mm-12.6inch', '100mm-12.8inch', '110mm-13inch', 'HILo-12.8inch double mounting']
+                'sizes' => ['90mm-11inch', '100mm-12inch', '100mm-12.6inch', '100mm-12.8inch', '110mm-13inch', 'HILo-12.8inch double mounting'],
+                'variant_prices' => [
+                    '90mm-11inch' => 8412500,
+                    '100mm-12inch' => 8725000,
+                    '100mm-12.6inch' => 8725000,
+                    '100mm-12.8inch' => 8725000,
+                    '110mm-13inch' => 9037500,
+                    'HILo-12.8inch double mounting' => 9037500,
+                ]
             ],
             [
                 'name' => 'Frame Sugatti GT-RX Light',
@@ -148,7 +161,12 @@ class DatabaseSeeder extends Seeder
                 'price' => 9975000,
                 'image_path' => 'images/frames/frame-sugatti-gtrx-light.png',
                 'colors' => ['Tech Pink', 'Light Green', 'Light Pink', 'Power Green', 'Power Silver', 'Tech Green', 'Power Pink'],
-                'sizes' => ['100mm', '110mm', 'HILo 3x110 1x100']
+                'sizes' => ['100mm', '110mm', 'HILo 3x110 1x100'],
+                'variant_prices' => [
+                    '100mm' => 9975000,
+                    '110mm' => 9975000,
+                    'HILo 3x110 1x100' => 9975000,
+                ]
             ],
             [
                 'name' => 'Frame Canariam ZX Dual Plus',
@@ -159,15 +177,19 @@ class DatabaseSeeder extends Seeder
                 'price' => 3725000,
                 'image_path' => 'images/frames/frame-canariam-dual.png',
                 'colors' => ['', '', '', '', '', '', ''],
-                'sizes' => ['4x90/3x110', '4x100/3x125']
+                'sizes' => ['4x90/3x110', '4x100/3x125'],
+                'variant_prices' => [
+                    '4x90/3x110' => 3725000,
+                    '4x100/3x125' => 3725000,
+                ]
             ],
 
         ];
-
         foreach ($products as $index => $item) {
-            $colors = $item['colors'];
-            $sizes = $item['sizes'];
-            unset($item['colors'], $item['sizes']);
+            $sizes = $item['sizes'] ?? ['Standard'];
+            $colors = $item['colors'] ?? ['Standard'];
+            $variantPrices = $item['variant_prices'] ?? [];
+            unset($item['sizes'], $item['colors'], $item['variant_prices']);
 
             $product = Product::updateOrCreate(
                 ['slug' => $item['slug']],
@@ -178,10 +200,11 @@ class DatabaseSeeder extends Seeder
             foreach ($colors as $color) {
                 foreach ($sizes as $size) {
                     $product->variants()->updateOrCreate(
-                        ['sku' => sprintf('RD-BOOT-%02d-%02d', $index + 1, $variantCounter)],
+                        ['sku' => sprintf('RD-%02d-%02d', $index + 1, $variantCounter)],
                         [
                             'size' => $size,
                             'color' => $color,
+                            'price' => $variantPrices[$size] ?? null,
                             'stock' => 4 + ($variantCounter % 4),
                             'low_stock_threshold' => 3,
                         ],

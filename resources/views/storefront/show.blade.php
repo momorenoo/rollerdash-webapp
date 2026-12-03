@@ -57,7 +57,7 @@
                 </div>
                 <p class="blade-style-237">{{ $product->tagline }}</p>
                 <h1 class="blade-style-238">{{ $product->name }}</h1>
-                <p class="blade-style-239">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
+                <p id="main-price-display" class="blade-style-239">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
                 <p class="blade-style-240">{{ $product->description }}</p>
 
                 <div class="blade-style-241">
@@ -74,6 +74,7 @@
                                 data-variant-id="{{ $variant->id }}"
                                 data-variant-label="{{ $variant->size }} · {{ $variant->color }}"
                                 data-variant-stock="{{ $variant->stock }}"
+                                data-variant-price="{{ $variant->effective_price }}"
                                 @disabled(! $inStock)
                                 class="variant-btn flex items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs transition {{ $inStock ? 'cursor-pointer border-black/15 bg-white hover:border-roller-orange' : 'cursor-not-allowed border-black/10 bg-stone-100 opacity-50' }}"
                             >
@@ -106,7 +107,7 @@
                         <p class="blade-style-109">{{ $product->name }}</p>
                         <p id="selected-variant-summary" class="mt-1 text-xs font-semibold text-roller-orange">Belum ada varian dipilih</p>
                     </div>
-                    <span class="blade-style-173">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
+                    <span id="order-unit-price" class="blade-style-173">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
                 </div>
 
                 <form id="add-to-cart-form" class="blade-style-254" method="POST" action="{{ route('cart.items.store') }}">
@@ -136,8 +137,20 @@
             const errorText = document.getElementById('variant-error');
             const form = document.getElementById('add-to-cart-form');
             const qtyInput = document.getElementById('quantity');
+            const mainPriceDisplay = document.getElementById('main-price-display');
+            const orderUnitPrice = document.getElementById('order-unit-price');
             const subtotalDisplay = document.getElementById('subtotal-display');
-            const unitPrice = {{ (int) $product->price }};
+
+            let currentPrice = {{ (int) $product->price }};
+
+            const formatRupiah = (angka) => 'Rp ' + angka.toLocaleString('id-ID');
+
+            const updateAllPrices = () => {
+                const qty = Math.max(1, parseInt(qtyInput.value || '1', 10));
+                mainPriceDisplay.textContent = formatRupiah(currentPrice);
+                orderUnitPrice.textContent = formatRupiah(currentPrice);
+                subtotalDisplay.textContent = formatRupiah(currentPrice * qty);
+            };
 
             buttons.forEach((btn) => {
                 btn.addEventListener('click', () => {
@@ -155,6 +168,10 @@
                     hiddenInput.value = btn.dataset.variantId;
                     summaryText.textContent = `${btn.dataset.variantLabel} (Stok: ${btn.dataset.variantStock})`;
                     errorText.classList.add('hidden');
+
+                    // Update harga sesuai varian yang dipilih
+                    currentPrice = parseInt(btn.dataset.variantPrice, 10);
+                    updateAllPrices();
                 });
             });
 
@@ -168,11 +185,7 @@
             });
 
             // Update otomatis subtotal saat jumlah diubah
-            qtyInput.addEventListener('input', () => {
-                const qty = Math.max(1, parseInt(qtyInput.value || '1', 10));
-                const total = unitPrice * qty;
-                subtotalDisplay.textContent = 'Rp ' + total.toLocaleString('id-ID');
-            });
+            qtyInput.addEventListener('input', updateAllPrices);
         });
     </script>
 @endsection
