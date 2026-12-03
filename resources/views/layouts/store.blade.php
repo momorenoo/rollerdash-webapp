@@ -9,26 +9,19 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="blade-style-113">
-    <header class="blade-style-114">
-        <div class="blade-style-115">
-            <a class="blade-style-116" href="{{ route('storefront.index') }}">
-                ROLLER<span class="blade-style-101">DASH</span><span class="blade-style-101">.</span>
+    <header class="storefront-nav-wrap">
+        <div class="storefront-nav">
+            <a class="storefront-nav__brand" href="{{ route('storefront.index') }}">
+                ROLLERDASH<span>.</span>
             </a>
-            <nav class="blade-style-117">
-                <a class="blade-style-118" href="{{ route('storefront.index') }}#home">Home</a>
-                <a class="blade-style-118" href="{{ route('storefront.index') }}#shop">Product</a>
-                <a class="blade-style-118" href="{{ route('storefront.index') }}#contact">Contact Us</a>
+            <nav class="storefront-nav__links" aria-label="Navigasi utama">
+                <a href="{{ route('storefront.index') }}#home">Home</a>
+                <a href="{{ route('storefront.index') }}#shop">Product</a>
+                <a href="{{ route('storefront.index') }}#contact">Contact</a>
             </nav>
-            <div class="blade-style-119">
-                @auth
-                    @if (auth()->user()->is_admin)
-                        <a class="blade-style-120" href="{{ route('admin.dashboard') }}">Dashboard</a>
-                    @endif
-                @else
-                    <a class="blade-style-120" href="{{ route('login') }}">Admin</a>
-                @endauth
-                <a class="blade-style-121" href="{{ route('cart.index') }}">
-                    Bag <span class="blade-style-122">({{ array_sum(session('cart', [])) }})</span>
+            <div class="storefront-nav__actions">
+                <a class="storefront-nav__bag" href="{{ route('cart.index') }}">
+                    Bag <span>({{ array_sum(session('cart', [])) }})</span>
                 </a>
             </div>
         </div>

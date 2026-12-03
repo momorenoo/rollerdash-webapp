@@ -3,50 +3,57 @@
 @section('title', 'Rollerdash — Skate your way')
 
 @section('content')
-    <section id="home" class="blade-style-170">
-        <div class="blade-style-171">
-            <div class="blade-style-009">
-                <span class="blade-style-172">Your next ride starts here</span>
-                <span class="blade-style-173">01 / 04</span>
+    <section id="home" class="storefront-hero">
+        <div class="storefront-hero__content">
+            <div class="storefront-hero__eyebrow">
+                <span class="storefront-hero__badge">Your next ride starts here</span>
+                <span class="storefront-hero__edition">Made to move</span>
             </div>
-            <div class="blade-style-174">
-                <p class="blade-style-175">Find your flow</p>
-                <h1 class="blade-style-176">ROLL<br>YOUR<br><span class="blade-style-177">OWN WAY.</span></h1>
-                <p class="blade-style-178">Gear that gets you moving. Find your first pair, your next upgrade, and everything in between.</p>
-                <a class="blade-style-179" href="#shop">Shop the collection <span>↘</span></a>
+            <div class="storefront-hero__copy">
+                <p class="storefront-hero__kicker">Find your flow</p>
+                <h1 class="storefront-hero__title">ROLL<br>YOUR<br><span>OWN WAY.</span></h1>
+                <p class="storefront-hero__description">Gear that gets you moving. Find your first pair, your next upgrade, and everything in between.</p>
+                <a class="storefront-hero__cta" href="#shop">
+                    Shop the collection
+                    <span aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="none">
+                            <path d="M4.5 10h10m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </a>
             </div>
-            <span class="blade-style-180">Skate shop for every kind of roll</span>
+            <span class="storefront-hero__footnote">Skate shop for every kind of roll</span>
         </div>
-        <div class="blade-style-181">
-            <div class="storefront-hero-glow blade-style-182"></div>
-            <div class="blade-style-183">Made<br>to move</div>
-            <img class="storefront-hero-skate-shadow blade-style-184" src="{{ asset('images/roller-skate.svg') }}" alt="Ilustrasi sepatu roda Rollerdash">
-            <div class="blade-style-185">
+        <div class="storefront-hero__visual">
+            <div class="storefront-hero__orb" aria-hidden="true"></div>
+            <div class="storefront-hero__visual-glow" aria-hidden="true"></div>
+            <img class="storefront-hero__skate" src="{{ asset('images/roller-skate.svg') }}" alt="Sepatu roda Rollerdash">
+            <div class="storefront-hero__visual-label">
                 <div>
-                    <p class="blade-style-186">Est. for your next adventure</p>
-                    <p class="blade-style-187">Move different.</p>
+                    <p>Est. for your next adventure</p>
+                    <strong>Move different.</strong>
                 </div>
-                <span class="blade-style-188">✳</span>
+                <span aria-hidden="true">✳</span>
             </div>
         </div>
     </section>
 
-    <section id="story" class="blade-style-189">
-        <div class="blade-style-190">
-            <span class="blade-style-191">↗</span>
-            <h2 class="blade-style-192">Find your flow</h2>
-            <p class="blade-style-193">Pilih gear yang bikin kamu nyaman bergerak dengan cara sendiri.</p>
-        </div>
-        <div class="blade-style-190">
-            <span class="blade-style-191">✳</span>
-            <h2 class="blade-style-192">Built for every level</h2>
-            <p class="blade-style-193">Dari first timer sampai yang sudah hafal setiap spot.</p>
-        </div>
-        <div class="blade-style-190">
-            <span class="blade-style-191">♡</span>
-            <h2 class="blade-style-192">Skate community first</h2>
-            <p class="blade-style-193">Kami percaya ride terbaik adalah ride yang dibagi bareng.</p>
-        </div>
+    <section id="story" class="storefront-features" aria-label="Tentang Rollerdash">
+        <article class="storefront-feature">
+            <span aria-hidden="true">↗</span>
+            <h2>Find your flow</h2>
+            <p>Pilih gear yang bikin kamu nyaman bergerak dengan cara sendiri.</p>
+        </article>
+        <article class="storefront-feature">
+            <span aria-hidden="true">✳</span>
+            <h2>Built for every level</h2>
+            <p>Dari first timer sampai yang sudah hafal setiap spot.</p>
+        </article>
+        <article class="storefront-feature">
+            <span aria-hidden="true">♡</span>
+            <h2>Skate community first</h2>
+            <p>Kami percaya ride terbaik adalah ride yang dibagi bareng.</p>
+        </article>
     </section>
 
     <section id="shop" class="blade-style-194">
