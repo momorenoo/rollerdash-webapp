@@ -4,37 +4,37 @@
 
 @section('content')
     <section id="home" class="storefront-hero">
+        <video class="storefront-hero__video" autoplay loop muted playsinline aria-hidden="true">
+            <source src="{{ asset('videos/hero-video.mp4') }}" type="video/mp4">
+        </video>
         <div class="storefront-hero__content">
-            <div class="storefront-hero__eyebrow">
-                <span class="storefront-hero__badge">Your next ride starts here</span>
-                <span class="storefront-hero__edition">Made to move</span>
-            </div>
             <div class="storefront-hero__copy">
-                <p class="storefront-hero__kicker">Find your flow</p>
-                <h1 class="storefront-hero__title">ROLL<br>YOUR<br><span>OWN WAY.</span></h1>
-                <p class="storefront-hero__description">Gear that gets you moving. Find your first pair, your next upgrade, and everything in between.</p>
-                <a class="storefront-hero__cta" href="#shop">
-                    Shop the collection
-                    <span aria-hidden="true">
-                        <svg viewBox="0 0 20 20" fill="none">
-                            <path d="M4.5 10h10m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </span>
-                </a>
+                <p class="storefront-hero__eyebrow">ROLLERDASH · TRACK EDITION</p>
+                <h1 class="storefront-hero__title">Roll your own way.</h1>
             </div>
-            <span class="storefront-hero__footnote">Skate shop for every kind of roll</span>
-        </div>
-        <div class="storefront-hero__visual">
-            <div class="storefront-hero__orb" aria-hidden="true"></div>
-            <div class="storefront-hero__visual-glow" aria-hidden="true"></div>
-            <img class="storefront-hero__skate" src="{{ asset('images/roller-skate.svg') }}" alt="Sepatu roda Rollerdash">
-            <div class="storefront-hero__visual-label">
-                <div>
-                    <p>Est. for your next adventure</p>
-                    <strong>Move different.</strong>
+            <aside class="storefront-hero__hud" aria-label="Rollerdash gear overview">
+                <p class="storefront-hero__hud-eyebrow">READY TO ROLL</p>
+                <h2 class="storefront-hero__hud-title">Explore our gear</h2>
+                <p class="storefront-hero__metric">{{ $products->count() }}</p>
+                <p class="storefront-hero__status"><span aria-hidden="true"></span>items ready in stock</p>
+                <p class="storefront-hero__caption">Track &amp; street setup</p>
+                <div class="storefront-hero__divider" aria-hidden="true"></div>
+                <div class="storefront-hero__specs">
+                    <div>
+                        <span>CATEGORIES</span>
+                        <strong>{{ $products->pluck('category')->unique()->count() ?: 4 }}</strong>
+                    </div>
+                    <div>
+                        <span>MOUNTING</span>
+                        <strong>165 / 195</strong>
+                    </div>
+                    <div>
+                        <span>ORDER</span>
+                        <strong>Direct DM</strong>
+                    </div>
                 </div>
-                <span aria-hidden="true">✳</span>
-            </div>
+                <a class="storefront-hero__cta" href="#shop">Explore the collection</a>
+            </aside>
         </div>
     </section>
 
