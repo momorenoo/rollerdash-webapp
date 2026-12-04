@@ -83,7 +83,6 @@
                 </div>
                 <h1 class="product-show__title">{{ $product->name }}</h1>
                 <p id="main-price-display" class="product-show__price">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
-                <p class="product-show__description">{{ $product->description }}</p>
 
                 <div class="product-show__variants" id="variant-selector">
                     @if ($isWheels)
@@ -165,14 +164,12 @@
                     @endif
                 </div>
 
-                <div class="product-show__assurances">
-                    <h2 class="product-show__section-title">Why Rollerdash?</h2>
-                    <ul>
-                        <li><span aria-hidden="true">✓</span>Barang dicek sebelum dikirim</li>
-                        <li><span aria-hidden="true">✓</span>Konfirmasi ukuran dan stok langsung dengan tim</li>
-                        <li><span aria-hidden="true">✓</span>Pembayaran dikonfirmasi manual setelah order</li>
-                    </ul>
-                </div>
+                @if (filled($product->description))
+                    <section class="product-show__product-description">
+                        <h2 class="product-show__section-title">Deskripsi produk</h2>
+                        <p class="product-show__description">{{ $product->description }}</p>
+                    </section>
+                @endif
             </div>
 
             <aside class="product-show__order">
