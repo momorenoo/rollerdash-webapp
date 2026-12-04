@@ -3,7 +3,7 @@
 @section('title', 'Keranjang — Rollerdash')
 
 @section('content')
-    <section class="blade-style-131">
+    <section class="storefront-cart blade-style-131">
         <p class="blade-style-132">Your picks</p>
         <h1 class="blade-style-133">Your bag.</h1>
         @if ($items->isEmpty())
@@ -54,7 +54,7 @@
                         <span class="blade-style-023">Rp {{ number_format($total, 0, ',', '.') }}</span>
                     </div>
                     <p class="blade-style-154">Ongkir dan konfirmasi pembayaran akan dibicarakan setelah pesanan dikirim.</p>
-                    <a class="blade-style-155" href="{{ route('checkout.create') }}">Lanjut checkout <span class="blade-style-006">↗</span></a>
+                    <a class="blade-style-155" href="{{ route('checkout.create') }}">Checkout <span class="blade-style-006">↗</span></a>
                     <a class="blade-style-156" href="{{ route('storefront.index') }}#shop">Continue shopping</a>
                 </aside>
             </div>
