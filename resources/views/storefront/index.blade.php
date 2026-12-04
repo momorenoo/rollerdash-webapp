@@ -38,24 +38,6 @@
         </div>
     </section>
 
-    <section id="story" class="storefront-features" aria-label="Tentang Rollerdash">
-        <article class="storefront-feature">
-            <span class="storefront-feature__icon" aria-hidden="true">↗</span>
-            <h2>Find your flow</h2>
-            <p>Pilih gear yang bikin kamu nyaman bergerak dengan cara sendiri.</p>
-        </article>
-        <article class="storefront-feature">
-            <span class="storefront-feature__icon" aria-hidden="true">✳</span>
-            <h2>Built for every level</h2>
-            <p>Dari first timer sampai yang sudah hafal setiap spot.</p>
-        </article>
-        <article class="storefront-feature">
-            <span class="storefront-feature__icon" aria-hidden="true">♡</span>
-            <h2>Skate community first</h2>
-            <p>Kami percaya ride terbaik adalah ride yang dibagi bareng.</p>
-        </article>
-    </section>
-
     <section id="shop" class="storefront-catalog">
         <div class="storefront-catalog__header">
             <div class="storefront-catalog__title-group">
