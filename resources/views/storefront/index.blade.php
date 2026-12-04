@@ -161,7 +161,6 @@
 
             <div class="storefront-location__info">
                 <p class="storefront-location__eyebrow"><span aria-hidden="true"></span>Offline Store &amp; Fitting</p>
-                <h2 id="storefront-location-title">Kunjungi Kami</h2>
 
                 <div class="storefront-location__details">
                     <div class="storefront-location__detail">
