@@ -7,6 +7,7 @@
         <title>@yield('title', 'Rollerdash — Skate shop')</title>
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @stack('styles')
     </head>
     <body class="blade-style-113">
     <header class="storefront-nav-wrap">
@@ -59,5 +60,6 @@
                 </div>
             </div>
         </footer>
+        @stack('scripts')
     </body>
 </html>
