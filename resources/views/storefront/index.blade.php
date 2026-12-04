@@ -9,7 +9,19 @@
         </video>
         <div class="storefront-hero__content">
             <div class="storefront-hero__copy">
-                <p class="storefront-hero__eyebrow">ROLLERDASH · TRACK EDITION</p>
+                <a
+                    class="storefront-hero__eyebrow"
+                    href="https://www.youtube.com/live/Bq6_wLQnbzE?si=fB4nXpAcN4IjHqOR"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Watch SPEED TRACK | WS GAMES ASUNCIÓN 2026 on YouTube"
+                >
+                    <svg class="storefront-hero__youtube-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="1" y="4" width="22" height="16" rx="4" fill="#ff0033"/>
+                        <path d="M10 8.5v7l6-3.5-6-3.5Z" fill="#fff"/>
+                    </svg>
+                    <span>SPEED TRACK | WS GAMES ASUNCIÓN 2026</span>
+                </a>
                 <h1 class="storefront-hero__title">Roll your own way.</h1>
             </div>
             <aside class="storefront-hero__hud" aria-label="Rollerdash gear overview">
@@ -69,6 +81,81 @@
                 @endforeach
             </div>
         @endif
+    </section>
+
+    <section id="location" class="storefront-location" aria-labelledby="storefront-location-title">
+        <div class="storefront-location__layout">
+            <div class="storefront-location__map-card">
+                {{-- Replace this URL with the store's exact Google Maps location when available. --}}
+                <iframe
+                    src="https://maps.google.com/maps?q=Rollerdash%20Yogyakarta&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    title="Rollerdash Yogyakarta on Google Maps"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                ></iframe>
+            </div>
+
+            <div class="storefront-location__info">
+                <p class="storefront-location__eyebrow"><span aria-hidden="true"></span>Offline Store &amp; Fitting</p>
+                <h2 id="storefront-location-title">Kunjungi Kami</h2>
+
+                <div class="storefront-location__details">
+                    <div class="storefront-location__detail">
+                        <span class="storefront-location__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+                                <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3>Alamat</h3>
+                            <p>Yogyakarta, Indonesia</p>
+                            <p>Fitting boots, konsultasi setup frame &amp; wheel langsung di store</p>
+                        </div>
+                    </div>
+
+                    <div class="storefront-location__detail">
+                        <span class="storefront-location__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3>Jam Operasional</h3>
+                            <p>Buka setiap hari untuk fitting &amp; pickup order</p>
+                        </div>
+                    </div>
+
+                    <div class="storefront-location__detail">
+                        <span class="storefront-location__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 8h16l-1 12H5L4 8Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/>
+                                <path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3>Layanan</h3>
+                            <p>In-Store Fitting • Custom Setup • Direct Pickup &amp; Pengiriman</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="storefront-location__hours">
+                    <h3>Jam Operasional Lengkap</h3>
+                    <div class="storefront-location__schedule">
+                        <span>Senin - Jumat</span>
+                        <strong>10:00 - 20:00 WIB</strong>
+                    </div>
+                    <div class="storefront-location__schedule">
+                        <span>Sabtu - Minggu</span>
+                        <strong>09:00 - 21:00 WIB</strong>
+                    </div>
+                    <p class="storefront-location__footnote">*Jadwal fitting dapat dikonfirmasi terlebih dahulu via DM Instagram @rollerdash</p>
+                </div>
+            </div>
+        </div>
     </section>
 
     <section id="contact" class="storefront-contact">
