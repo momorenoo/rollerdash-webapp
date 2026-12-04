@@ -1929,10 +1929,10 @@ body:has(.storefront-checkout) > .storefront-footer {
     align-items: center;
     justify-content: center;
     gap: 9px;
-    border: 0;
+    border: 1px solid rgb(255 255 255 / 45%);
     border-radius: 999px;
-    background: #050507;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%), 0 0 0.45em 0.08em rgb(0 0 0 / 65%);
+    background: rgb(255 255 255 / 10%);
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 28%), 0 16px 36px rgb(0 0 0 / 28%);
     color: #fff;
     cursor: pointer;
     padding: 12px 22px;
@@ -1942,6 +1942,8 @@ body:has(.storefront-checkout) > .storefront-footer {
     line-height: 1;
     text-decoration: none;
     transition: transform 180ms ease;
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
 }
 
 .glow-button:hover {
