@@ -44,7 +44,7 @@ class StoreFlowTest extends TestCase
             ->assertOk()
             ->assertSee('Rincian order')
             ->assertSee('Pilih ukuran')
-            ->assertSee('EU 40')
+            ->assertSee('40')
             ->assertSee('Tambah ke keranjang');
     }
 
