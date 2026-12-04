@@ -3,7 +3,7 @@
 @section('title', 'Checkout — Rollerdash')
 
 @section('content')
-    <section class="blade-style-131">
+    <section class="storefront-checkout blade-style-131">
         <p class="blade-style-132">Almost there</p>
         <h1 class="blade-style-133">Make it yours.</h1>
         @if ($items->isEmpty())
