@@ -36,7 +36,6 @@
         </span>
 
         <div class="product-card__glass">
-            <p class="product-card__brand">ROLLERDASH · {{ $product->category }}</p>
             <h3 class="product-card__name">{{ $product->name }}</h3>
             <div class="product-card__row">
                 <span class="product-card__price">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
