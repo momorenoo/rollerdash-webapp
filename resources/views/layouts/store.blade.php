@@ -47,18 +47,52 @@
             @yield('content')
         </main>
 
-        <footer class="blade-style-125">
-            <div class="blade-style-126">
-                <div>
-                    <p class="blade-style-127">ROLLERDASH<span class="blade-style-101">.</span></p>
-                    <p class="blade-style-128">Built for the ones who find their own rhythm. Skate your way.</p>
+        <footer class="storefront-footer">
+            <div class="storefront-footer__main">
+                <div class="storefront-footer__contacts" aria-label="Informasi kontak">
+                    <div class="storefront-footer__contact">
+                        <span class="storefront-footer__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+                                <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            </svg>
+                        </span>
+                        <a href="https://maps.app.goo.gl/UUZZik7eg7GS7rMM7" target="_blank" rel="noreferrer" aria-label="Kunjungi lokasi Rollerdash di Google Maps">
+                            Offline Store &amp; Fitting<br><strong>Rollerdash, Yogyakarta - Indonesia</strong>
+                        </a>
+                    </div>
+                    <div class="storefront-footer__contact">
+                        <span class="storefront-footer__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 4h4l2 5-2.5 1.5a15 15 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+                            </svg>
+                        </span>
+                        <a href="tel:+6281234567890">+62 812-3456-7890</a>
+                    </div>
+                    <div class="storefront-footer__contact">
+                        <span class="storefront-footer__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+                            </svg>
+                        </span>
+                        <a href="mailto:hello@rollerdash.id">hello@rollerdash.id</a>
+                    </div>
                 </div>
-                <div class="blade-style-129">
-                    <a class="blade-style-130" href="https://www.instagram.com/rollerdash" target="_blank" rel="noreferrer">Instagram ↗</a>
-                    <a class="blade-style-130" href="{{ route('storefront.index') }}#shop">Shop</a>
-                    <span>© {{ now()->year }} Rollerdash</span>
+
+                <div class="storefront-footer__about">
+                    <h2>About Rollerdash</h2>
+                    <p>Built for the ones who find their own rhythm. Temukan gear skating pilihan dan tumbuh bersama komunitas skate.</p>
+                    <a class="storefront-footer__instagram" href="https://www.instagram.com/rollerdash" target="_blank" rel="noreferrer" aria-label="Kunjungi Instagram Rollerdash">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/>
+                        </svg>
+                    </a>
                 </div>
             </div>
+            <p class="storefront-footer__copyright">© {{ now()->year }} Rollerdash. All rights reserved.</p>
         </footer>
         @stack('scripts')
     </body>
