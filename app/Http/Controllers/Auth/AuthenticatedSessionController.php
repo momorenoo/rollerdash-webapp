@@ -50,10 +50,12 @@ class AuthenticatedSessionController extends Controller
 
     public function destroy(Request $request): RedirectResponse
     {
+        $isAdmin = Auth::user()?->is_admin ?? false;
+
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route($isAdmin ? 'login' : 'storefront.index');
     }
 }

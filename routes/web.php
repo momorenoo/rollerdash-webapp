@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\CustomerProfileController;
+use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\Dashboard\InventoryController;
@@ -10,15 +12,22 @@ use App\Http\Controllers\StorefrontController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [StorefrontController::class, 'index'])->name('storefront.index');
-Route::get('/products/{product:slug}', [StorefrontController::class, 'show'])->name('products.show');
 
-Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.store');
-Route::patch('/cart/items/{variant}', [CartController::class, 'update'])->name('cart.items.update');
-Route::delete('/cart/items/{variant}', [CartController::class, 'destroy'])->name('cart.items.destroy');
+Route::middleware('auth')->group(function (): void {
+    Route::patch('/account/profile', [CustomerProfileController::class, 'update'])
+        ->name('account.profile.update');
 
-Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
-Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/products/{product:slug}', [StorefrontController::class, 'show'])->name('products.show');
+
+    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.store');
+    Route::patch('/cart/items/{variant}', [CartController::class, 'update'])->name('cart.items.update');
+    Route::delete('/cart/items/{variant}', [CartController::class, 'destroy'])->name('cart.items.destroy');
+
+    Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+});
+
 Route::get('/orders/{order:order_number}', [CheckoutController::class, 'show'])->name('orders.show');
 
 Route::middleware('guest')->group(function (): void {
@@ -27,6 +36,9 @@ Route::middleware('guest')->group(function (): void {
         ->middleware('throttle:5,1')
         ->name('login.store');
 });
+
+Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('auth.google');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')

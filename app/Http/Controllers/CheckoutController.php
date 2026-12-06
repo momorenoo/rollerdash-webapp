@@ -31,6 +31,7 @@ class CheckoutController extends Controller
     {
         $validated = $request->validate([
             'customer_name' => ['required', 'string', 'max:120'],
+            'customer_email' => ['required', 'email', 'max:255'],
             'phone' => ['required', 'string', 'max:40'],
             'shipping_address' => ['required', 'string', 'max:1000'],
             'notes' => ['nullable', 'string', 'max:500'],
@@ -76,6 +77,7 @@ class CheckoutController extends Controller
             $order = Order::create([
                 'order_number' => Str::upper('RD-'.Str::random(8)),
                 'customer_name' => $validated['customer_name'],
+                'customer_email' => $validated['customer_email'],
                 'phone' => $validated['phone'],
                 'shipping_address' => $validated['shipping_address'],
                 'notes' => $validated['notes'] ?? null,

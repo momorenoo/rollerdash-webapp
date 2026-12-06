@@ -11,7 +11,7 @@
     data-category="{{ $category }}"
     data-product-category="{{ $product->category }}"
 >
-    <a href="{{ route('products.show', $product) }}" class="product-card__link" aria-label="Lihat detail {{ $product->name }}">
+    <a href="{{ route('products.show', $product) }}" class="product-card__link" aria-label="Lihat detail {{ $product->name }}" @guest data-requires-customer-auth @endguest>
         <div class="product-card__shot">
             @if ($product->image_path)
                 <img

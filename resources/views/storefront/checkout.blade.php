@@ -21,8 +21,13 @@
                     </div>
                     <div>
                         <label class="blade-style-089" for="customer_name">Nama lengkap</label>
-                        <input class="blade-style-090" id="customer_name" name="customer_name" value="{{ old('customer_name') }}" autocomplete="name" required>
+                        <input class="blade-style-090" id="customer_name" name="customer_name" value="{{ old('customer_name', auth()->user()?->name) }}" autocomplete="name" required>
                         @error('customer_name') <p class="field-error blade-style-091">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="blade-style-089" for="customer_email">Email</label>
+                        <input class="blade-style-090" id="customer_email" name="customer_email" type="email" value="{{ old('customer_email', auth()->user()?->email) }}" autocomplete="email" required>
+                        @error('customer_email') <p class="field-error blade-style-091">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="blade-style-089" for="phone">Nomor WhatsApp</label>

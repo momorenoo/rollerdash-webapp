@@ -13,6 +13,18 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->redirectGuestsTo(function (Request $request): string {
+            if ($request->is('admin', 'admin/*')) {
+                return route('login');
+            }
+
+            if ($request->is('products/*')) {
+                $request->session()->flash('open_login_modal', $request->url());
+            }
+
+            return route('storefront.index');
+        });
+
         $middleware->alias([
             'admin' => EnsureAdmin::class,
         ]);

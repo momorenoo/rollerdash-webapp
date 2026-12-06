@@ -985,6 +985,414 @@ body {
     color: #fff;
 }
 
+.storefront-profile {
+    position: fixed;
+    z-index: 60;
+    top: 24px;
+    right: clamp(16px, 3vw, 48px);
+}
+
+.storefront-profile__trigger {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 64%);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 26%);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 16%), inset 0 1px 1px rgb(255 255 255 / 60%);
+    color: #fff;
+    font-family: var(--font-fustat);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+.storefront-profile__trigger img,
+.storefront-profile__identity img,
+.storefront-profile__avatar-fallback {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.storefront-profile__panel[hidden],
+.storefront-profile__edit-form[hidden],
+.storefront-profile__details[hidden] {
+    display: none;
+}
+
+.storefront-profile__notice {
+    position: fixed;
+    z-index: 55;
+    top: 82px;
+    right: clamp(16px, 3vw, 48px);
+    max-width: calc(100vw - 32px);
+    border: 1px solid rgb(255 1 8 / 42%);
+    border-radius: 14px;
+    background: rgb(17 19 24 / 88%);
+    padding: 11px 15px;
+    box-shadow: 0 14px 36px rgb(0 0 0 / 24%);
+    color: var(--roller-white);
+    font-size: 0.8125rem;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+.storefront-profile__panel {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 12px);
+    right: 0;
+    width: min(320px, calc(100vw - 32px));
+    border: 1px solid rgb(255 255 255 / 38%);
+    border-radius: 28px;
+    background: rgb(255 255 255 / 22%);
+    padding: 18px;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 28%), 0 0 36px rgb(255 1 8 / 12%), inset 0 1px 1px rgb(255 255 255 / 55%);
+    color: #fff;
+    -webkit-backdrop-filter: blur(42px) saturate(160%);
+    backdrop-filter: blur(42px) saturate(160%);
+}
+
+.storefront-profile__panel::before {
+    position: absolute;
+    z-index: -1;
+    top: -50px;
+    left: 50%;
+    width: 220px;
+    height: 130px;
+    border-radius: 50%;
+    background: rgb(255 1 8 / 14%);
+    content: "";
+    filter: blur(48px);
+    pointer-events: none;
+    transform: translateX(-50%);
+}
+
+.storefront-profile__identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.storefront-profile__identity img,
+.storefront-profile__avatar-fallback {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border: 1px solid rgb(255 255 255 / 38%);
+}
+
+.storefront-profile__avatar-fallback {
+    background: rgb(255 1 8 / 10%);
+    color: var(--roller-red);
+    font-family: var(--font-fustat);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.storefront-profile__identity-copy {
+    min-width: 0;
+}
+
+.storefront-profile__name {
+    overflow: hidden;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.storefront-profile__email {
+    overflow-wrap: anywhere;
+    margin-top: 3px;
+    color: rgb(255 255 255 / 76%);
+    font-size: 0.75rem;
+}
+
+.storefront-profile__edit-button {
+    width: 100%;
+    margin-top: 16px;
+    border: 1px solid rgb(255 255 255 / 28%);
+    border-radius: 12px;
+    background: rgb(255 255 255 / 12%);
+    padding: 10px 12px;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms ease, color 160ms ease;
+}
+
+.storefront-profile__edit-button:hover {
+    border-color: rgb(255 1 8 / 72%);
+    background: rgb(255 255 255 / 18%);
+}
+
+.storefront-profile__logout {
+    margin-top: 10px;
+    border-top: 1px solid rgb(255 255 255 / 22%);
+    padding-top: 10px;
+}
+
+.storefront-profile__logout button {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 8px 2px;
+    color: rgb(255 255 255 / 78%);
+    font-size: 0.8125rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.storefront-profile__logout button:hover {
+    color: var(--roller-red);
+}
+
+.storefront-profile__edit-form {
+    position: relative;
+    display: grid;
+    gap: 14px;
+}
+
+.storefront-profile__edit-form h2 {
+    font-family: var(--font-fustat);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.storefront-profile__edit-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.storefront-profile__edit-form input {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid rgb(255 255 255 / 36%);
+    border-radius: 11px;
+    background: rgb(255 255 255 / 12%);
+    padding: 9px 11px;
+    color: #fff;
+    font: inherit;
+    font-size: 0.8125rem;
+}
+
+.storefront-profile__edit-form input:focus-visible {
+    border-color: var(--roller-red);
+    outline: 2px solid rgb(255 1 8 / 20%);
+    outline-offset: 1px;
+}
+
+.storefront-profile__edit-form input[readonly] {
+    background: rgb(255 255 255 / 8%);
+    color: rgb(255 255 255 / 76%);
+}
+
+.storefront-profile__hint,
+.storefront-profile__error {
+    margin-top: 6px;
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.storefront-profile__hint {
+    color: rgb(255 255 255 / 68%);
+}
+
+.storefront-profile__error {
+    color: var(--roller-red);
+}
+
+.storefront-profile__edit-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.storefront-profile__save,
+.storefront-profile__cancel {
+    min-height: 40px;
+    flex: 1;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.storefront-profile__save {
+    background: var(--roller-red);
+    color: #fff;
+}
+
+.storefront-profile__save:hover {
+    background: color-mix(in srgb, var(--roller-red) 82%, #000);
+}
+
+.storefront-profile__cancel {
+    border-color: rgb(255 255 255 / 32%);
+    background: rgb(255 255 255 / 12%);
+    color: #fff;
+}
+
+.customer-login-modal[hidden] {
+    display: none;
+}
+
+.customer-login-modal {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: grid;
+    overflow-y: auto;
+    place-items: center;
+    padding: 24px;
+    font-family: var(--font-inter);
+}
+
+.customer-login-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 54%);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.customer-login-modal__panel {
+    position: relative;
+    width: min(100%, 460px);
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 68%);
+    border-radius: 28px;
+    background: rgb(249 255 254 / 80%);
+    padding: 42px 38px 34px;
+    box-shadow: 0 0 90px rgb(255 1 8 / 18%), 0 28px 90px rgb(0 0 0 / 28%), inset 0 1px 1px rgb(255 255 255 / 90%);
+    text-align: center;
+    -webkit-backdrop-filter: blur(42px) saturate(155%);
+    backdrop-filter: blur(42px) saturate(155%);
+}
+
+.customer-login-modal__panel::before {
+    position: absolute;
+    top: -110px;
+    left: 50%;
+    width: 250px;
+    height: 190px;
+    border-radius: 50%;
+    background: rgb(255 1 8 / 12%);
+    content: "";
+    filter: blur(60px);
+    pointer-events: none;
+    transform: translateX(-50%);
+}
+
+.customer-login-modal__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid rgb(0 0 0 / 8%);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 62%);
+    color: rgb(0 0 0 / 64%);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.customer-login-modal__eyebrow {
+    position: relative;
+    color: var(--roller-red);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.customer-login-modal__panel h2 {
+    position: relative;
+    margin-top: 12px;
+    font-family: var(--font-fustat);
+    font-size: clamp(1.9rem, 7vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.06em;
+}
+
+.customer-login-modal__panel > p:not(.customer-login-modal__privacy) {
+    position: relative;
+    max-width: 340px;
+    margin: 14px auto 0;
+    color: rgb(0 0 0 / 62%);
+    font-size: 0.875rem;
+    line-height: 1.65;
+}
+
+.customer-login-modal__google {
+    position: relative;
+    display: flex;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 26px;
+    border: 1px solid rgb(0 0 0 / 12%);
+    border-radius: 16px;
+    background: #fff;
+    padding: 12px 18px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+    color: #202124;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.customer-login-modal__google:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
+}
+
+.customer-login-modal__google svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+}
+
+.customer-login-modal__privacy {
+    position: relative;
+    margin-top: 18px;
+    color: rgb(0 0 0 / 48%);
+    font-size: 0.6875rem;
+}
+
+.customer-login-modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .customer-login-modal {
+        padding: 16px;
+    }
+
+    .customer-login-modal__panel {
+        padding: 38px 24px 28px;
+    }
+}
+
 .storefront-hero {
     position: relative;
     isolation: isolate;
@@ -2059,6 +2467,8 @@ body:has(.storefront-checkout) > .storefront-footer {
     .storefront-nav-wrap {
         top: 14px;
         margin-top: 14px;
+        transform: translateX(calc(-50% - 22px));
+        max-width: calc(100% - 80px);
     }
 
     .storefront-nav {
@@ -2076,6 +2486,21 @@ body:has(.storefront-checkout) > .storefront-footer {
 
     .storefront-nav__actions {
         gap: 10px;
+    }
+
+    .storefront-profile__trigger {
+        width: 38px;
+        height: 38px;
+    }
+
+    .storefront-profile {
+        top: 14px;
+        right: 12px;
+    }
+
+    .storefront-profile__notice {
+        top: 64px;
+        right: 12px;
     }
 
     .storefront-hero__content {
