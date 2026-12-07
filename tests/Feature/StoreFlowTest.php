@@ -47,19 +47,35 @@ class StoreFlowTest extends TestCase
             ->assertSee('data-intended="'.$productUrl.'"', false);
     }
 
-    public function test_guest_cannot_access_cart_or_checkout_routes(): void
+    public function test_guest_can_access_and_manage_session_cart_but_cannot_checkout(): void
     {
-        $this->get(route('cart.index'))
-            ->assertRedirect(route('storefront.index'));
+        $product = Product::factory()->create(['is_active' => true]);
+        $variant = ProductVariant::factory()->for($product)->create(['stock' => 3]);
 
-        $this->post(route('cart.items.store'), [])
-            ->assertRedirect(route('storefront.index'));
+        $this->get(route('cart.index'))
+            ->assertOk()
+            ->assertSee('Your bag.');
+
+        $this->post(route('cart.items.store'), [
+            'variant_id' => $variant->id,
+            'quantity' => 2,
+        ])
+            ->assertRedirect(route('cart.index'))
+            ->assertSessionHas('cart', [$variant->id => 2]);
 
         $this->get(route('checkout.create'))
             ->assertRedirect(route('storefront.index'));
 
         $this->post(route('checkout.store'), [])
             ->assertRedirect(route('storefront.index'));
+
+        $this->patch(route('cart.items.update', $variant), ['quantity' => 1])
+            ->assertRedirect()
+            ->assertSessionHas('cart', [$variant->id => 1]);
+
+        $this->delete(route('cart.items.destroy', $variant))
+            ->assertRedirect()
+            ->assertSessionHas('cart', []);
     }
 
     public function test_google_callback_creates_a_customer_and_redirects_to_the_intended_url(): void
@@ -488,7 +504,8 @@ class StoreFlowTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.orders.index'))
             ->assertOk()
-            ->assertSee('All orders.');
+            ->assertSee('All orders.')
+            ->assertSee('Cari order');
 
         $this->get(route('admin.inventory.index'))
             ->assertOk()
@@ -496,6 +513,123 @@ class StoreFlowTest extends TestCase
             ->assertSee('Simpan semua perubahan')
             ->assertSee('variants[0][stock]', false)
             ->assertDontSee('name="stock"', false);
+    }
+
+    public static function orderSearchTerms(): array
+    {
+        return [
+            'order number' => ['RD-SEARCH-001'],
+            'customer name' => ['Rani Santoso'],
+            'customer email' => ['rani@example.com'],
+            'phone number' => ['08123456789'],
+            'shipping address' => ['Skatepark'],
+            'status' => ['pending'],
+            'item name' => ['Velocity Pro'],
+            'item SKU' => ['RD-VELOCITY-42'],
+            'item variant' => ['Carbon Red'],
+        ];
+    }
+
+    #[DataProvider('orderSearchTerms')]
+    public function test_admin_can_search_orders_by_order_customer_and_item_details(string $search): void
+    {
+        $admin = $this->createAdmin();
+        $order = Order::factory()->create([
+            'order_number' => 'RD-SEARCH-001',
+            'customer_name' => 'Rani Santoso',
+            'customer_email' => 'rani@example.com',
+            'phone' => '08123456789',
+            'shipping_address' => 'Jl. Skatepark No. 8, Jakarta',
+            'status' => OrderStatus::Pending,
+        ]);
+        OrderItem::factory()->for($order)->create([
+            'product_name' => 'Velocity Pro',
+            'sku' => 'RD-VELOCITY-42',
+            'variant_label' => '42 / Carbon Red',
+        ]);
+        Order::factory()->create([
+            'order_number' => 'RD-OTHER-002',
+            'customer_name' => 'Dimas Wicaksono',
+            'customer_email' => 'dimas@example.com',
+            'phone' => '08987654321',
+            'shipping_address' => 'Jl. Lain No. 1, Jakarta',
+            'status' => OrderStatus::Confirmed,
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.orders.index', ['search' => $search]))
+            ->assertOk()
+            ->assertSee('RD-SEARCH-001')
+            ->assertDontSee('RD-OTHER-002')
+            ->assertSee('value="'.$search.'"', false);
+    }
+
+    public function test_admin_order_search_matches_terms_across_order_and_item_fields(): void
+    {
+        $admin = $this->createAdmin();
+        $order = Order::factory()->create([
+            'order_number' => 'RD-SEARCH-001',
+            'customer_name' => 'Rani Santoso',
+        ]);
+        OrderItem::factory()->for($order)->create([
+            'product_name' => 'Velocity Pro',
+            'sku' => 'RD-VELOCITY-42',
+        ]);
+        Order::factory()->create([
+            'order_number' => 'RD-OTHER-002',
+            'customer_name' => 'Rani Santoso',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.orders.index', ['search' => 'Rani RD-VELOCITY']))
+            ->assertOk()
+            ->assertSee('RD-SEARCH-001')
+            ->assertDontSee('RD-OTHER-002');
+    }
+
+    public function test_admin_order_search_shows_empty_state_when_no_order_matches(): void
+    {
+        $admin = $this->createAdmin();
+        $order = Order::factory()->create([
+            'order_number' => 'RD-OTHER-001',
+            'customer_name' => 'Dimas Wicaksono',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.orders.index', ['search' => 'No matching order']))
+            ->assertOk()
+            ->assertSee('Tidak ada order yang cocok dengan pencarian')
+            ->assertDontSee($order->order_number);
+    }
+
+    public function test_admin_order_search_keeps_search_term_in_pagination_links(): void
+    {
+        $admin = $this->createAdmin();
+
+        for ($index = 1; $index <= 13; $index++) {
+            Order::factory()->create([
+                'order_number' => sprintf('RD-SEARCH-%03d', $index),
+                'customer_name' => 'Searchable Customer',
+            ]);
+        }
+
+        $this->actingAs($admin)
+            ->get(route('admin.orders.index', ['search' => 'Searchable']))
+            ->assertOk()
+            ->assertSee('13 total orders')
+            ->assertSee('search=Searchable', false)
+            ->assertSee('page=2', false);
+    }
+
+    public function test_admin_order_search_rejects_terms_longer_than_100_characters(): void
+    {
+        $admin = $this->createAdmin();
+
+        $this->from(route('admin.orders.index'))
+            ->actingAs($admin)
+            ->get(route('admin.orders.index', ['search' => str_repeat('x', 101)]))
+            ->assertRedirect(route('admin.orders.index'))
+            ->assertSessionHasErrors('search');
     }
 
     public static function inventorySearchTerms(): array
