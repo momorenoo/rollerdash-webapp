@@ -227,25 +227,51 @@
                 <h2 id="storefront-partnership-title">Growing the skate community together.</h2>
             </div>
             <div class="storefront-partnership__logos" aria-label="Partner logo placeholders">
-                <div class="storefront-partnership__logo">
-                    <span aria-hidden="true">✳</span>
-                    <p>Partner Logo</p>
-                    <small>Placeholder</small>
-                </div>
-                <div class="storefront-partnership__logo">
-                    <span aria-hidden="true">✳</span>
-                    <p>Partner Logo</p>
-                    <small>Placeholder</small>
-                </div>
-                <div class="storefront-partnership__logo">
-                    <span aria-hidden="true">✳</span>
-                    <p>Partner Logo</p>
-                    <small>Placeholder</small>
-                </div>
-                <div class="storefront-partnership__logo">
-                    <span aria-hidden="true">✳</span>
-                    <p>Partner Logo</p>
-                    <small>Placeholder</small>
+                <div class="storefront-partnership__logos-track">
+                    <div class="storefront-partnership__logos-group">
+                        <div class="storefront-partnership__logo">
+                            <span aria-hidden="true">✳</span>
+                            <p>Partner Logo</p>
+                            <small>Placeholder</small>
+                        </div>
+                        <div class="storefront-partnership__logo">
+                            <span aria-hidden="true">✳</span>
+                            <p>Partner Logo</p>
+                            <small>Placeholder</small>
+                        </div>
+                        <div class="storefront-partnership__logo">
+                            <span aria-hidden="true">✳</span>
+                            <p>Partner Logo</p>
+                            <small>Placeholder</small>
+                        </div>
+                        <div class="storefront-partnership__logo">
+                            <span aria-hidden="true">✳</span>
+                            <p>Partner Logo</p>
+                            <small>Placeholder</small>
+                        </div>
+                    </div>
+                    <div class="storefront-partnership__logos-group" aria-hidden="true">
+                        <div class="storefront-partnership__logo">
+                            <span>✳</span>
+                            <p>Partner Logo</p>
+                            <small>Placeholder</small>
+                        </div>
+                        <div class="storefront-partnership__logo">
+                            <span>✳</span>
+                            <p>Partner Logo</p>
+                            <small>Placeholder</small>
+                        </div>
+                        <div class="storefront-partnership__logo">
+                            <span>✳</span>
+                            <p>Partner Logo</p>
+                            <small>Placeholder</small>
+                        </div>
+                        <div class="storefront-partnership__logo">
+                            <span>✳</span>
+                            <p>Partner Logo</p>
+                            <small>Placeholder</small>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
