@@ -53,7 +53,7 @@
                             <div class="blade-style-166">
                                 <div>
                                     <p class="blade-style-073">{{ $item['variant']->product->name }}</p>
-                                    <p class="blade-style-167">EU {{ $item['variant']->size }} · Qty {{ $item['quantity'] }}</p>
+                                    <p class="blade-style-167">{{ $item['variant']->size }} · Qty {{ $item['quantity'] }}</p>
                                 </div>
                                 <span class="blade-style-077">Rp {{ number_format($item['line_total'], 0, ',', '.') }}</span>
                             </div>

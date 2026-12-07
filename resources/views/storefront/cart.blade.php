@@ -27,7 +27,7 @@
                             </div>
                             <div class="blade-style-143">
                                 <a class="blade-style-144" href="{{ route('products.show', $variant->product) }}">{{ $variant->product->name }}</a>
-                                <p class="blade-style-070">EU {{ $variant->size }} · {{ $variant->color }} · SKU {{ $variant->sku }}</p>
+                                <p class="blade-style-070">{{ $variant->size }} · {{ $variant->color }} · SKU {{ $variant->sku }}</p>
                                 <p class="blade-style-145">Rp {{ number_format($variant->product->price, 0, ',', '.') }}</p>
                             </div>
                             <div class="blade-style-146">

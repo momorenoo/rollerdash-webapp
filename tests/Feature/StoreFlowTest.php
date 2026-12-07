@@ -12,6 +12,7 @@ use App\OrderStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Socialite\Socialite;
 use Laravel\Socialite\Two\User as SocialiteUser;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class StoreFlowTest extends TestCase
@@ -166,6 +167,7 @@ class StoreFlowTest extends TestCase
         $this->assertDatabaseHas('order_items', [
             'order_id' => $order->id,
             'product_variant_id' => $variant->id,
+            'variant_label' => '40 / Black',
             'quantity' => 2,
             'line_total' => 3000000,
         ]);
@@ -175,6 +177,25 @@ class StoreFlowTest extends TestCase
             'quantity_change' => -2,
             'reason' => 'order',
         ]);
+    }
+
+    public function test_order_pages_hide_legacy_eu_prefix_from_variant_labels(): void
+    {
+        $order = Order::factory()->create();
+        OrderItem::factory()->for($order)->create([
+            'variant_label' => 'EU 40 / Black',
+        ]);
+
+        $this->get(route('orders.show', $order))
+            ->assertOk()
+            ->assertSee('40 / Black')
+            ->assertDontSee('EU 40');
+
+        $this->actingAs($this->createAdmin())
+            ->get(route('admin.orders.index'))
+            ->assertOk()
+            ->assertSee('40 / Black')
+            ->assertDontSee('EU 40');
     }
 
     public function test_checkout_rejects_cart_when_stock_is_no_longer_available(): void
@@ -263,27 +284,138 @@ class StoreFlowTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_admin_can_adjust_inventory_and_records_movement(): void
+    public function test_admin_dashboard_ranks_products_by_units_sold_and_ignores_cancelled_orders(): void
+    {
+        $completedOrder = Order::factory()->create(['status' => OrderStatus::Completed]);
+        $pendingOrder = Order::factory()->create(['status' => OrderStatus::Pending]);
+        $cancelledOrder = Order::factory()->create(['status' => OrderStatus::Cancelled]);
+
+        OrderItem::factory()->for($completedOrder)->create([
+            'product_variant_id' => null,
+            'product_name' => 'Velocity Skate',
+            'quantity' => 5,
+        ]);
+        OrderItem::factory()->for($pendingOrder)->create([
+            'product_variant_id' => null,
+            'product_name' => 'Velocity Skate',
+            'quantity' => 3,
+        ]);
+        OrderItem::factory()->for($pendingOrder)->create([
+            'product_variant_id' => null,
+            'product_name' => 'Street Skate',
+            'quantity' => 4,
+        ]);
+        OrderItem::factory()->for($cancelledOrder)->create([
+            'product_variant_id' => null,
+            'product_name' => 'Cancelled Skate',
+            'quantity' => 100,
+        ]);
+
+        $this->actingAs($this->createAdmin())
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('8 unit terjual')
+            ->assertSee('66,7%')
+            ->assertSeeTextInOrder(['Velocity Skate', 'Street Skate'])
+            ->assertDontSee('Cancelled Skate');
+    }
+
+    public function test_admin_can_adjust_multiple_inventory_items_and_records_changed_movements(): void
     {
         $admin = $this->createAdmin();
         $product = Product::factory()->create();
-        $variant = ProductVariant::factory()->for($product)->create(['stock' => 3]);
+        $restockedVariant = ProductVariant::factory()->for($product)->create(['stock' => 3]);
+        $correctedVariant = ProductVariant::factory()->for($product)->create(['stock' => 7]);
+        $unchangedVariant = ProductVariant::factory()->for($product)->create(['stock' => 5]);
 
         $this->actingAs($admin)
-            ->patch(route('admin.inventory.update', $variant), [
-                'stock' => 8,
-                'reason' => 'restock',
-                'notes' => 'Barang masuk',
+            ->patch(route('admin.inventory.update'), [
+                'variants' => [
+                    [
+                        'id' => $restockedVariant->id,
+                        'stock' => 8,
+                        'reason' => 'restock',
+                        'notes' => 'Barang masuk',
+                    ],
+                    [
+                        'id' => $correctedVariant->id,
+                        'stock' => 4,
+                        'reason' => 'correction',
+                        'notes' => 'Koreksi stok',
+                    ],
+                    [
+                        'id' => $unchangedVariant->id,
+                        'stock' => 5,
+                        'reason' => 'restock',
+                        'notes' => '',
+                    ],
+                ],
             ])
             ->assertRedirect();
 
-        $this->assertDatabaseHas('product_variants', ['id' => $variant->id, 'stock' => 8]);
+        $this->assertDatabaseHas('product_variants', ['id' => $restockedVariant->id, 'stock' => 8]);
+        $this->assertDatabaseHas('product_variants', ['id' => $correctedVariant->id, 'stock' => 4]);
+        $this->assertDatabaseHas('product_variants', ['id' => $unchangedVariant->id, 'stock' => 5]);
+        $this->assertDatabaseCount('stock_movements', 2);
         $this->assertDatabaseHas('stock_movements', [
-            'product_variant_id' => $variant->id,
+            'product_variant_id' => $restockedVariant->id,
             'user_id' => $admin->id,
             'quantity_change' => 5,
             'reason' => 'restock',
+            'notes' => 'Barang masuk',
         ]);
+        $this->assertDatabaseHas('stock_movements', [
+            'product_variant_id' => $correctedVariant->id,
+            'user_id' => $admin->id,
+            'quantity_change' => -3,
+            'reason' => 'correction',
+            'notes' => 'Koreksi stok',
+        ]);
+    }
+
+    public function test_admin_batch_inventory_update_rolls_back_when_a_decrease_uses_restock_reason(): void
+    {
+        $admin = $this->createAdmin();
+        $product = Product::factory()->create();
+        $firstVariant = ProductVariant::factory()->for($product)->create(['stock' => 3]);
+        $secondVariant = ProductVariant::factory()->for($product)->create(['stock' => 7]);
+
+        $this->from(route('admin.inventory.index'))
+            ->actingAs($admin)
+            ->patch(route('admin.inventory.update'), [
+                'variants' => [
+                    ['id' => $firstVariant->id, 'stock' => 5, 'reason' => 'restock'],
+                    ['id' => $secondVariant->id, 'stock' => 4, 'reason' => 'restock'],
+                ],
+            ])
+            ->assertInvalid([
+                'variants.1.reason' => 'Pilih koreksi stok untuk mengurangi jumlah persediaan.',
+            ]);
+
+        $this->assertDatabaseHas('product_variants', ['id' => $firstVariant->id, 'stock' => 3]);
+        $this->assertDatabaseHas('product_variants', ['id' => $secondVariant->id, 'stock' => 7]);
+        $this->assertDatabaseCount('stock_movements', 0);
+    }
+
+    public function test_admin_batch_inventory_update_rejects_a_submission_without_changes(): void
+    {
+        $admin = $this->createAdmin();
+        $product = Product::factory()->create();
+        $variant = ProductVariant::factory()->for($product)->create(['stock' => 5]);
+
+        $this->from(route('admin.inventory.index'))
+            ->actingAs($admin)
+            ->patch(route('admin.inventory.update'), [
+                'variants' => [
+                    ['id' => $variant->id, 'stock' => 5, 'reason' => 'restock'],
+                ],
+            ])
+            ->assertInvalid([
+                'variants' => 'Tidak ada perubahan stok untuk disimpan.',
+            ]);
+
+        $this->assertDatabaseHas('product_variants', ['id' => $variant->id, 'stock' => 5]);
+        $this->assertDatabaseCount('stock_movements', 0);
     }
 
     public function test_cancelling_order_returns_reserved_stock_once(): void
@@ -324,15 +456,17 @@ class StoreFlowTest extends TestCase
         $this->assertSame(1, StockMovement::query()->where('reason', 'order_cancelled')->count());
     }
 
-    public function test_admin_can_sign_in_and_view_the_store_dashboard(): void
+    public function test_admin_can_sign_in_from_the_custom_login_url(): void
     {
         $admin = $this->createAdmin();
 
-        $this->get(route('login'))
+        $this->get('/loginkan.rollerdash')
             ->assertOk()
             ->assertSee('Staff access')
             ->assertSee('Sign in to dashboard')
             ->assertDontSee('Continue with Google');
+
+        $this->get('/login')->assertNotFound();
 
         $this->post(route('login.store'), [
             'email' => $admin->email,
@@ -348,6 +482,8 @@ class StoreFlowTest extends TestCase
     public function test_admin_order_and_inventory_pages_render(): void
     {
         $admin = $this->createAdmin();
+        $product = Product::factory()->create();
+        ProductVariant::factory()->for($product)->create();
 
         $this->actingAs($admin)
             ->get(route('admin.orders.index'))
@@ -356,7 +492,196 @@ class StoreFlowTest extends TestCase
 
         $this->get(route('admin.inventory.index'))
             ->assertOk()
-            ->assertSee('Inventory.');
+            ->assertSee('Inventory.')
+            ->assertSee('Simpan semua perubahan')
+            ->assertSee('variants[0][stock]', false)
+            ->assertDontSee('name="stock"', false);
+    }
+
+    public static function inventorySearchTerms(): array
+    {
+        return [
+            'product name' => ['Velocity'],
+            'category' => ['Inline'],
+            'SKU' => ['RD-ALPHA-42'],
+            'size' => ['42'],
+            'color' => ['Carbon Red'],
+        ];
+    }
+
+    #[DataProvider('inventorySearchTerms')]
+    public function test_admin_can_search_inventory_by_item_details(string $search): void
+    {
+        $admin = $this->createAdmin();
+        $product = Product::factory()->create([
+            'name' => 'Velocity Pro',
+            'category' => 'Inline skate',
+        ]);
+        ProductVariant::factory()->for($product)->create([
+            'sku' => 'RD-ALPHA-42',
+            'size' => '42',
+            'color' => 'Carbon Red',
+        ]);
+        $otherProduct = Product::factory()->create([
+            'name' => 'Street Wheels',
+            'category' => 'Accessories',
+        ]);
+        ProductVariant::factory()->for($otherProduct)->create([
+            'sku' => 'RD-BETA-38',
+            'size' => '38',
+            'color' => 'Blue',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.inventory.index', ['search' => $search]))
+            ->assertOk()
+            ->assertSee('Velocity Pro')
+            ->assertDontSee('Street Wheels')
+            ->assertSee('value="'.$search.'"', false);
+    }
+
+    public function test_admin_can_search_inventory_by_product_name_and_variant_color_together(): void
+    {
+        $admin = $this->createAdmin();
+        $teanaProduct = Product::factory()->create([
+            'name' => 'Boots Sugatti Teana S3 50% Carbon',
+        ]);
+        ProductVariant::factory()->for($teanaProduct)->create([
+            'sku' => 'RD-TEANA-BIRU',
+            'size' => '255mm',
+            'color' => 'Biru',
+        ]);
+        ProductVariant::factory()->for($teanaProduct)->create([
+            'sku' => 'RD-TEANA-HITAM',
+            'size' => '255mm',
+            'color' => 'Hitam',
+        ]);
+        $otherProduct = Product::factory()->create([
+            'name' => 'Boots Cityrun Vulcan',
+        ]);
+        ProductVariant::factory()->for($otherProduct)->create([
+            'sku' => 'RD-CITY-BIRU',
+            'size' => '255mm',
+            'color' => 'Biru',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.inventory.index', ['search' => 'teana biru']))
+            ->assertOk()
+            ->assertSee('RD-TEANA-BIRU')
+            ->assertDontSee('RD-TEANA-HITAM')
+            ->assertDontSee('RD-CITY-BIRU')
+            ->assertSee('value="teana biru"', false);
+    }
+
+    public static function inventoryVariantSuffixSearches(): array
+    {
+        return [
+            'plus sign' => ['+', 'RD-PEGASUS-PLUS', ['RD-PEGASUS-T', 'RD-PEGASUS-V']],
+            'T suffix' => ['T', 'RD-PEGASUS-T', ['RD-PEGASUS-PLUS', 'RD-PEGASUS-V']],
+            'V suffix' => ['V', 'RD-PEGASUS-V', ['RD-PEGASUS-PLUS', 'RD-PEGASUS-T']],
+        ];
+    }
+
+    #[DataProvider('inventoryVariantSuffixSearches')]
+    public function test_admin_search_matches_single_character_variant_suffix_as_a_separate_word(
+        string $suffix,
+        string $matchingSku,
+        array $nonMatchingSkus,
+    ): void {
+        $admin = $this->createAdmin();
+        $product = Product::factory()->create([
+            'name' => 'Frame IS Pegasus Ultrasonic 4x110mm',
+            'category' => 'Inline Skate',
+        ]);
+        ProductVariant::factory()->for($product)->create([
+            'sku' => 'RD-PEGASUS-PLUS',
+            'color' => 'Ultra +',
+        ]);
+        ProductVariant::factory()->for($product)->create([
+            'sku' => 'RD-PEGASUS-T',
+            'color' => 'Ultra T',
+        ]);
+        ProductVariant::factory()->for($product)->create([
+            'sku' => 'RD-PEGASUS-V',
+            'color' => 'Ultra V',
+        ]);
+
+        $response = $this->actingAs($admin)
+            ->get(route('admin.inventory.index', ['search' => "IS Pegasus Ultra {$suffix}"]))
+            ->assertOk()
+            ->assertSee($matchingSku);
+
+        foreach ($nonMatchingSkus as $nonMatchingSku) {
+            $response->assertDontSee($nonMatchingSku);
+        }
+    }
+
+    public function test_admin_search_does_not_match_a_longer_word_containing_the_search_term(): void
+    {
+        $admin = $this->createAdmin();
+        $xfirmProduct = Product::factory()->create([
+            'name' => 'Xfirm Wheels',
+            'category' => 'Wheels',
+        ]);
+        ProductVariant::factory()->for($xfirmProduct)->create([
+            'sku' => 'RD-WHEEL-XFIRM',
+            'color' => 'Xfirm',
+        ]);
+        $xxfirmProduct = Product::factory()->create([
+            'name' => 'XXfirm Wheels',
+            'category' => 'Wheels',
+        ]);
+        ProductVariant::factory()->for($xxfirmProduct)->create([
+            'sku' => 'RD-WHEEL-XXFIRM',
+            'color' => 'XXfirm',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.inventory.index', ['search' => 'Xfirm']))
+            ->assertOk()
+            ->assertSee('Xfirm Wheels')
+            ->assertSee('RD-WHEEL-XFIRM')
+            ->assertDontSee('XXfirm Wheels')
+            ->assertDontSee('RD-WHEEL-XXFIRM');
+    }
+
+    public function test_admin_inventory_search_shows_empty_state_when_no_item_matches(): void
+    {
+        $admin = $this->createAdmin();
+        $product = Product::factory()->create(['name' => 'Velocity Pro']);
+        ProductVariant::factory()->for($product)->create();
+
+        $this->actingAs($admin)
+            ->get(route('admin.inventory.index', ['search' => 'No matching item']))
+            ->assertOk()
+            ->assertSee('Tidak ada item yang cocok dengan pencarian')
+            ->assertDontSee('Velocity Pro');
+    }
+
+    public function test_admin_inventory_search_keeps_search_term_in_pagination_links(): void
+    {
+        $admin = $this->createAdmin();
+        $product = Product::factory()->create(['name' => 'Velocity Pro']);
+        ProductVariant::factory()->count(21)->for($product)->create();
+
+        $this->actingAs($admin)
+            ->get(route('admin.inventory.index', ['search' => 'Velocity']))
+            ->assertOk()
+            ->assertSee('21 variants')
+            ->assertSee('search=Velocity', false)
+            ->assertSee('page=2', false);
+    }
+
+    public function test_admin_inventory_search_rejects_terms_longer_than_100_characters(): void
+    {
+        $admin = $this->createAdmin();
+
+        $this->from(route('admin.inventory.index'))
+            ->actingAs($admin)
+            ->get(route('admin.inventory.index', ['search' => str_repeat('x', 101)]))
+            ->assertRedirect(route('admin.inventory.index'))
+            ->assertSessionHasErrors('search');
     }
 
     public function test_non_admin_cannot_sign_in_to_the_dashboard(): void

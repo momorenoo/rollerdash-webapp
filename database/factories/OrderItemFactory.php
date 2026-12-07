@@ -24,7 +24,7 @@ class OrderItemFactory extends Factory
             'product_variant_id' => ProductVariant::factory(),
             'product_name' => 'Street Runner 80',
             'sku' => 'RD-TEST-01',
-            'variant_label' => 'EU 40 / Black',
+            'variant_label' => '40 / Black',
             'unit_price' => 1200000,
             'quantity' => 1,
             'line_total' => 1200000,

@@ -93,7 +93,7 @@ class CheckoutController extends Controller
                     'product_variant_id' => $variant->id,
                     'product_name' => $variant->product->name,
                     'sku' => $variant->sku,
-                    'variant_label' => "EU {$variant->size} / {$variant->color}",
+                    'variant_label' => "{$variant->size} / {$variant->color}",
                     'unit_price' => $variant->product->price,
                     'quantity' => $quantity,
                     'line_total' => $variant->product->price * $quantity,

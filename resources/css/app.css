@@ -143,51 +143,49 @@ body {
     color: var(--roller-white);
 }
 
-.dashboard-metric-icon {
-    background: var(--roller-white);
-    color: var(--roller-black);
+.admin-shell .status-badge {
+    border-color: rgb(255 255 255 / 18%);
+    background: rgb(255 255 255 / 6%);
+    color: var(--roller-white);
 }
 
-.dashboard-metric-icon--alert {
+.admin-shell .status-badge--pending {
+    border-color: rgb(255 1 8 / 45%);
+    background: rgb(255 1 8 / 10%);
+    color: var(--roller-red);
+}
+
+.admin-shell .status-badge--confirmed {
+    border-color: var(--roller-red);
     background: var(--roller-red);
     color: var(--roller-white);
 }
 
-.dashboard-metric-icon--accent {
+.admin-shell .status-badge--shipped,
+.admin-shell .status-badge--cancelled {
+    border-color: rgb(255 255 255 / 18%);
+    background: rgb(255 255 255 / 10%);
+    color: var(--roller-white);
+}
+
+.admin-shell .inventory-stock-badge {
+    border: 1px solid rgb(255 255 255 / 14%);
+    background: rgb(255 255 255 / 6%);
+    color: var(--roller-white);
+}
+
+.admin-shell .inventory-stock-badge--low {
+    border-color: rgb(255 1 8 / 40%);
     color: var(--roller-red);
+}
+
+.admin-shell .inventory-movement--increase {
+    color: var(--roller-white);
 }
 
 .inventory-stock-badge--available,
 .inventory-movement--increase {
     color: var(--roller-black);
-}
-
-.admin-nav-link {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 0.75rem;
-    border-radius: 0.75rem;
-    padding: 0.75rem 1rem;
-    color: rgb(249 255 254 / 55%);
-    font-size: 0.875rem;
-    font-weight: 600;
-    transition: background-color 150ms ease, color 150ms ease;
-}
-
-.admin-nav-link--active {
-    background: rgb(249 255 254 / 10%);
-    color: var(--roller-white);
-}
-
-.admin-nav-link--inactive:hover {
-    background: rgb(249 255 254 / 5%);
-    color: var(--roller-white);
-}
-
-.admin-nav-icon {
-    margin-right: 0.75rem;
-    color: var(--roller-red);
 }
 
 .product-variant {
@@ -401,47 +399,319 @@ body {
     .blade-style-006 {
         @apply ml-2;
     }
-    .blade-style-007 {
-        @apply mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4;
+    .admin-shell {
+        @apply min-h-screen text-white antialiased;
+        background:
+            radial-gradient(circle at 12% 8%, rgb(255 1 8 / 12%), transparent 26%),
+            radial-gradient(circle at 85% 22%, rgb(255 255 255 / 5%), transparent 32%),
+            #06070a;
     }
-    .blade-style-008 {
-        @apply rounded-2xl bg-white p-5 shadow-sm;
+    .admin-glass {
+        border: 1px solid rgb(255 255 255 / 14%);
+        background: linear-gradient(135deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 4%));
+        box-shadow: 0 24px 60px rgb(0 0 0 / 28%), inset 0 1px 1px rgb(255 255 255 / 24%);
+        -webkit-backdrop-filter: blur(42px) saturate(160%);
+        backdrop-filter: blur(42px) saturate(160%);
     }
-    .blade-style-009 {
-        @apply flex items-center justify-between;
+    .admin-topbar {
+        @apply sticky top-0 z-30 px-4 pt-3 sm:px-6;
     }
-    .blade-style-010 {
-        @apply text-sm font-semibold text-black/55;
+    .admin-topbar__inner {
+        @apply mx-auto flex max-w-[1600px] items-center gap-5 rounded-full px-5 py-3;
     }
-    .blade-style-011 {
-        @apply grid h-9 w-9 place-items-center rounded-xl bg-roller-orange-surface text-roller-orange;
+    .admin-topbar__brand {
+        @apply shrink-0 font-fustat text-lg font-black tracking-[-0.08em] text-white;
     }
-    .blade-style-012 {
-        @apply mt-5 text-3xl font-black tracking-tight;
+    .admin-topbar__brand span {
+        @apply text-roller-red;
     }
-    .blade-style-013 {
-        @apply mt-1 text-xs text-black/40;
+    .admin-topbar__nav {
+        @apply flex min-w-0 items-center gap-1 overflow-x-auto rounded-full bg-black/25 p-1;
     }
-    .blade-style-014 {
-        @apply grid h-9 w-9 place-items-center rounded-xl;
+    .admin-topbar__link {
+        @apply shrink-0 rounded-full px-4 py-2 text-xs font-semibold text-white/50 transition hover:text-white;
     }
-    .blade-style-015 {
-        @apply mt-1 inline-block text-xs font-semibold text-roller-orange hover:underline;
+    .admin-topbar__link--active {
+        @apply bg-white text-black;
     }
-    .blade-style-016 {
-        @apply rounded-2xl bg-roller-ink p-5 text-white shadow-sm;
+    .admin-topbar__actions {
+        @apply ml-auto flex shrink-0 items-center gap-3;
     }
-    .blade-style-017 {
-        @apply text-sm font-semibold text-white/60;
+    .admin-topbar__store {
+        @apply text-xs font-semibold text-white/65 transition hover:text-white;
     }
-    .blade-style-018 {
-        @apply grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-roller-orange;
+    .admin-topbar__user {
+        @apply max-w-36 truncate rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/75;
     }
-    .blade-style-019 {
-        @apply mt-5 text-2xl font-black tracking-tight;
+    .admin-topbar__signout {
+        @apply rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-white transition hover:border-roller-red hover:bg-roller-red;
     }
-    .blade-style-020 {
-        @apply mt-1 text-xs text-white/40;
+    .admin-shell__main {
+        @apply mx-auto max-w-[1600px] px-4 py-7 sm:px-6 sm:py-9;
+    }
+    .admin-dashboard {
+        @apply grid gap-5;
+    }
+    .admin-dashboard__heading {
+        @apply flex flex-wrap items-end justify-between gap-4;
+    }
+    .admin-dashboard__eyebrow {
+        @apply text-[11px] font-bold uppercase tracking-[0.18em] text-roller-red;
+    }
+    .admin-dashboard__title {
+        @apply mt-1 font-fustat text-3xl font-bold tracking-[-0.06em] text-white sm:text-4xl;
+    }
+    .admin-dashboard__date {
+        @apply text-xs font-medium text-white/45;
+    }
+    .admin-dashboard__grid {
+        display: grid;
+        grid-template-columns: minmax(210px, 0.78fr) minmax(340px, 1.35fr) minmax(290px, 1.05fr);
+        align-items: start;
+        gap: 16px;
+    }
+    .admin-dashboard__side,
+    .admin-dashboard__center {
+        @apply grid gap-4;
+    }
+    .admin-dashboard__stat {
+        @apply block rounded-2xl p-5 text-white;
+        min-height: 132px;
+        transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+    .admin-dashboard__stat--link {
+        @apply no-underline;
+    }
+    .admin-dashboard__stat--link:hover {
+        transform: translateY(-2px);
+        border-color: rgb(255 1 8 / 55%);
+    }
+    .admin-dashboard__stat-top {
+        @apply flex items-center justify-between gap-3;
+    }
+    .admin-dashboard__stat-label {
+        @apply text-xs font-semibold text-white/55;
+    }
+    .admin-dashboard__stat-tag {
+        @apply rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-white/70;
+    }
+    .admin-dashboard__stat-tag--alert {
+        @apply bg-roller-red/15 text-roller-red;
+    }
+    .admin-dashboard__stat-value {
+        @apply mt-3 font-fustat text-3xl font-bold tracking-[-0.05em] text-white;
+    }
+    .admin-dashboard__stat-note {
+        @apply mt-1 block text-[11px] text-white/45;
+    }
+    .admin-dashboard__quick,
+    .admin-dashboard__sales {
+        @apply rounded-2xl p-5 text-white;
+    }
+    .admin-dashboard__panel-title {
+        @apply font-fustat text-lg font-semibold tracking-[-0.03em] text-white;
+    }
+    .admin-dashboard__quick-link {
+        @apply mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-semibold text-white/70 transition hover:text-roller-red;
+    }
+    .admin-dashboard__revenue {
+        @apply relative isolate flex min-h-[280px] flex-col overflow-hidden rounded-[28px] p-6 text-white sm:p-8;
+        border: 1px solid rgb(255 255 255 / 26%);
+        background:
+            radial-gradient(circle at 88% 12%, rgb(255 1 8 / 24%), transparent 34%),
+            linear-gradient(135deg, rgb(255 255 255 / 16%), rgb(255 255 255 / 5%));
+        box-shadow: 0 24px 60px rgb(0 0 0 / 28%), inset 0 1px 1px rgb(255 255 255 / 34%);
+        -webkit-backdrop-filter: blur(42px) saturate(160%);
+        backdrop-filter: blur(42px) saturate(160%);
+    }
+    .admin-dashboard__revenue-top {
+        @apply relative z-10 flex items-start justify-between gap-4;
+    }
+    .admin-dashboard__revenue-title {
+        @apply mt-2 font-fustat text-lg font-semibold text-white/85;
+    }
+    .admin-dashboard__revenue-mark {
+        @apply grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 text-[10px] font-black tracking-tight text-white/75;
+    }
+    .admin-dashboard__revenue-value {
+        @apply relative z-10 mt-8 font-fustat text-4xl font-bold leading-none tracking-[-0.06em] text-white sm:text-5xl;
+        overflow-wrap: anywhere;
+    }
+    .admin-dashboard__revenue-footer {
+        @apply relative z-10 mt-auto flex items-center gap-2 pt-6 text-xs text-white/65;
+    }
+    .admin-dashboard__revenue-dot {
+        @apply h-2 w-2 rounded-full bg-roller-red;
+        box-shadow: 0 0 12px rgb(255 1 8 / 70%);
+    }
+    .admin-dashboard__revenue-glow {
+        @apply pointer-events-none absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-roller-red/10 blur-3xl;
+    }
+    .admin-dashboard__sales-heading {
+        @apply flex items-start justify-between gap-3;
+    }
+    .admin-dashboard__sales-tag {
+        @apply shrink-0 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[9px] font-semibold text-white/55;
+    }
+    .admin-dashboard__sales-chart {
+        position: relative;
+        height: 145px;
+        max-width: 290px;
+        margin: 18px auto 0;
+    }
+    .admin-dashboard__sales-chart svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+    .admin-dashboard__sales-track,
+    .admin-dashboard__sales-progress {
+        fill: none;
+        stroke-width: 14px;
+        stroke-linecap: round;
+    }
+    .admin-dashboard__sales-track {
+        stroke: rgb(255 255 255 / 12%);
+    }
+    .admin-dashboard__sales-progress {
+        stroke: #ff0108;
+        filter: drop-shadow(0 0 8px rgb(255 1 8 / 55%));
+    }
+    .admin-dashboard__sales-chart-copy {
+        @apply absolute inset-x-0 bottom-0 grid justify-items-center gap-0.5 text-center;
+    }
+    .admin-dashboard__sales-chart-label {
+        @apply text-[9px] font-bold uppercase tracking-[0.16em] text-white/40;
+    }
+    .admin-dashboard__sales-chart-name {
+        @apply max-w-[85%] truncate font-fustat text-base font-semibold leading-tight text-white;
+    }
+    .admin-dashboard__sales-chart-units {
+        @apply text-[11px] font-medium text-white/60;
+    }
+    .admin-dashboard__sales-share {
+        @apply mt-1 text-center text-[10px] text-white/40;
+    }
+    .admin-dashboard__sales-list {
+        @apply mt-4 grid;
+    }
+    .admin-dashboard__sales-item {
+        @apply flex items-center gap-3 border-t border-white/10 py-3;
+    }
+    .admin-dashboard__sales-rank {
+        @apply grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/5 text-[9px] font-bold text-roller-red;
+    }
+    .admin-dashboard__sales-name {
+        @apply min-w-0 flex-1 truncate text-xs font-semibold text-white/75;
+    }
+    .admin-dashboard__sales-units {
+        @apply shrink-0 text-[10px] font-medium text-white/45;
+    }
+    .admin-dashboard__sales-empty {
+        @apply mt-5;
+    }
+    .admin-dashboard__activity {
+        @apply overflow-hidden rounded-2xl p-4 sm:p-5;
+        min-height: 100%;
+    }
+    .admin-dashboard__activity-heading {
+        @apply mb-4 flex items-center justify-between gap-3;
+    }
+    .admin-dashboard__activity-heading > a {
+        @apply grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:bg-roller-red hover:text-white;
+    }
+    .admin-dashboard__transactions {
+        @apply grid gap-2.5;
+    }
+    .admin-dashboard__transaction {
+        @apply flex items-start justify-between gap-3 rounded-xl border border-white/5 bg-black/15 p-3;
+    }
+    .admin-dashboard__transaction-main {
+        @apply flex min-w-0 items-start gap-3;
+    }
+    .admin-dashboard__transaction-icon {
+        @apply grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-[9px] font-black text-roller-red;
+    }
+    .admin-dashboard__transaction-copy {
+        @apply min-w-0;
+    }
+    .admin-dashboard__transaction-customer {
+        @apply truncate text-xs font-semibold text-white/90;
+    }
+    .admin-dashboard__transaction-meta {
+        @apply mt-1 truncate text-[10px] text-white/40;
+    }
+    .admin-dashboard__transaction-total {
+        @apply flex shrink-0 flex-col items-end gap-2;
+    }
+    .admin-dashboard__transaction-total > p {
+        @apply text-[11px] font-bold text-white/85;
+    }
+    .admin-dashboard__status {
+        @apply rounded-full border border-white/15 bg-white/5 px-2 py-1 text-[9px] font-semibold text-white/60;
+    }
+    .admin-dashboard__status.status-badge--pending {
+        @apply border-roller-red/40 bg-roller-red/10 text-roller-red;
+    }
+    .admin-dashboard__status.status-badge--confirmed {
+        @apply border-roller-red bg-roller-red text-white;
+    }
+    .admin-dashboard__status.status-badge--shipped {
+        @apply border-white/20 bg-white/10 text-white;
+    }
+    .admin-dashboard__status.status-badge--cancelled {
+        @apply border-white/15 bg-white/5 text-white/55;
+    }
+    .admin-dashboard__empty {
+        @apply rounded-xl border border-white/10 bg-white/5 px-4 py-10 text-center text-xs text-white/50;
+    }
+    @media (max-width: 1100px) {
+        .admin-dashboard__grid {
+            grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.4fr);
+        }
+        .admin-dashboard__activity {
+            grid-column: 1 / -1;
+        }
+        .admin-dashboard__transactions {
+            @apply grid-cols-2;
+        }
+    }
+    @media (max-width: 700px) {
+        .admin-topbar__inner {
+            @apply grid grid-cols-[1fr_auto] gap-x-3 gap-y-3 rounded-2xl;
+        }
+        .admin-topbar__nav {
+            grid-column: 1 / -1;
+            grid-row: 2;
+        }
+        .admin-topbar__actions {
+            @apply gap-2;
+        }
+        .admin-topbar__user {
+            @apply hidden;
+        }
+        .admin-dashboard__grid {
+            @apply grid-cols-1;
+        }
+        .admin-dashboard__activity {
+            grid-column: auto;
+        }
+    }
+    @media (max-width: 520px) {
+        .admin-dashboard__transactions {
+            @apply grid-cols-1;
+        }
+        .admin-dashboard__transaction {
+            @apply flex-col;
+        }
+        .admin-dashboard__transaction-total {
+            @apply w-full flex-row items-center justify-between pl-12;
+        }
+        .admin-dashboard__revenue-value {
+            @apply text-3xl;
+        }
     }
     .blade-style-021 {
         @apply mt-8 overflow-hidden rounded-2xl bg-white shadow-sm;
@@ -496,6 +766,51 @@ body {
     }
     .blade-style-038 {
         @apply mt-7 overflow-hidden rounded-2xl bg-white shadow-sm;
+    }
+    .admin-inventory-search {
+        @apply grid gap-2 border-b border-white/10 px-5 py-5 sm:px-6;
+    }
+    .admin-inventory-search__label {
+        @apply text-xs font-semibold text-white/75;
+    }
+    .admin-inventory-search__controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 8px;
+    }
+    .admin-inventory-search__input {
+        @apply min-w-0 rounded-xl border border-white/15 bg-black/25 px-4 py-3 text-xs text-white placeholder:text-white/35;
+    }
+    .admin-inventory-search__input:focus {
+        border-color: rgb(255 1 8 / 70%);
+        outline: none;
+        box-shadow: 0 0 0 3px rgb(255 1 8 / 15%);
+    }
+    .admin-inventory-search__submit {
+        @apply rounded-xl bg-roller-red px-4 py-3 text-xs font-bold text-white transition hover:bg-white hover:text-black;
+    }
+    .admin-inventory-search__reset {
+        @apply self-center rounded-xl border border-white/10 px-3 py-2.5 text-xs font-semibold text-white/60 transition hover:border-roller-red hover:text-white;
+    }
+    .admin-inventory-search__hint {
+        @apply text-[10px] text-white/40;
+    }
+    .admin-inventory-batch__actions {
+        @apply flex flex-col gap-3 border-t border-white/10 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6;
+    }
+    .admin-inventory-batch__hint {
+        @apply text-[11px] text-white/45;
+    }
+    .admin-inventory-batch__submit {
+        @apply self-start rounded-xl bg-roller-red px-5 py-3 text-xs font-bold text-white transition hover:bg-white hover:text-black;
+    }
+    @media (max-width: 520px) {
+        .admin-inventory-search__controls {
+            grid-template-columns: minmax(0, 1fr) auto;
+        }
+        .admin-inventory-search__input {
+            grid-column: 1 / -1;
+        }
     }
     .blade-style-039 {
         @apply border-b border-black/5 px-5 py-5 sm:px-6;
@@ -626,26 +941,96 @@ body {
     .blade-style-081 {
         @apply mt-6;
     }
-    .blade-style-082 {
-        @apply mx-auto max-w-md px-5 py-16 sm:py-24;
+    .admin-login {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 140px 20px 48px;
+        color: var(--roller-white);
+        background:
+            radial-gradient(circle at 15% 18%, rgb(255 1 8 / 12%), transparent 30%),
+            radial-gradient(circle at 85% 78%, rgb(255 255 255 / 5%), transparent 32%),
+            #06070a;
     }
-    .blade-style-083 {
-        @apply rounded-[2rem] border border-black/10 bg-white p-7 shadow-sm sm:p-9;
+    .admin-login__card {
+        @apply w-full overflow-hidden rounded-[30px] p-7 text-white sm:p-10;
+        max-width: 470px;
+        background:
+            radial-gradient(circle at 100% 0%, rgb(255 1 8 / 15%), transparent 34%),
+            linear-gradient(135deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 4%));
     }
-    .blade-style-084 {
-        @apply text-xs font-bold uppercase tracking-[0.16em] text-roller-orange;
+    .admin-login__back {
+        @apply inline-flex items-center gap-2 text-xs font-semibold text-white/55 transition hover:text-white;
     }
-    .blade-style-085 {
-        @apply mt-9 text-xs font-bold uppercase tracking-[0.2em] text-black/45;
+    .admin-login__back span {
+        @apply text-roller-red;
     }
-    .blade-style-086 {
-        @apply mt-2 text-3xl font-black tracking-[-0.06em];
+    .admin-login__eyebrow {
+        @apply mt-9 text-[11px] font-bold uppercase tracking-[0.2em] text-roller-red;
     }
-    .blade-style-087 {
-        @apply mt-2 text-sm leading-6 text-black/55;
+    .admin-login__title {
+        @apply mt-2 font-fustat text-3xl font-bold tracking-[-0.06em] text-white sm:text-4xl;
     }
-    .blade-style-088 {
-        @apply mt-7 space-y-5;
+    .admin-login__description {
+        @apply mt-2 text-sm leading-6 text-white/55;
+    }
+    .admin-login__form {
+        @apply mt-7 grid gap-5;
+    }
+    .admin-login__field {
+        @apply grid gap-2;
+    }
+    .admin-login__label {
+        @apply text-xs font-semibold text-white/75;
+    }
+    .admin-login__input {
+        @apply w-full rounded-xl border px-4 py-3 text-sm text-white transition;
+        border-color: rgb(255 255 255 / 16%);
+        background: rgb(0 0 0 / 24%);
+    }
+    .admin-login__input:focus {
+        border-color: rgb(255 1 8 / 75%);
+        outline: none;
+        box-shadow: 0 0 0 3px rgb(255 1 8 / 15%);
+    }
+    .admin-login__input[aria-invalid="true"] {
+        border-color: rgb(255 1 8 / 70%);
+    }
+    .admin-login__remember {
+        @apply flex items-center gap-2 text-xs font-medium text-white/60;
+    }
+    .admin-login__remember input {
+        width: 15px;
+        height: 15px;
+        accent-color: var(--roller-red);
+    }
+    .admin-login__error {
+        @apply text-xs font-medium text-roller-red;
+    }
+    .admin-login__submit {
+        @apply w-full rounded-full px-6 py-3.5 text-sm font-bold text-white transition;
+        background: linear-gradient(135deg, #ff0108, #d90012);
+        box-shadow: 0 10px 24px rgb(255 1 8 / 20%);
+    }
+    .admin-login__submit:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 28px rgb(255 1 8 / 30%);
+    }
+    .admin-login__submit:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 3px;
+    }
+    .admin-login__footer {
+        @apply mt-7 flex items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35;
+    }
+    .admin-login__footer span {
+        @apply h-1.5 w-1.5 rounded-full bg-roller-red;
+        box-shadow: 0 0 10px rgb(255 1 8 / 70%);
+    }
+    @media (max-width: 520px) {
+        .admin-login {
+            padding: 128px 16px 32px;
+        }
     }
     .blade-style-089 {
         @apply mb-2 block text-sm font-semibold;
@@ -656,59 +1041,85 @@ body {
     .blade-style-091 {
         @apply mt-1 text-sm;
     }
-    .blade-style-092 {
-        @apply flex items-center gap-2 text-sm text-black/60;
+    .admin-shell .blade-style-003 {
+        @apply text-white;
     }
-    .blade-style-093 {
-        @apply rounded border-black/20 text-roller-orange focus:ring-roller-orange;
+    .admin-shell .blade-style-004 {
+        @apply text-white/55;
     }
-    .blade-style-094 {
-        @apply w-full rounded-full bg-roller-ink px-6 py-3.5 text-sm font-bold text-white transition hover:bg-roller-orange;
+    .admin-shell .blade-style-021,
+    .admin-shell .blade-style-038,
+    .admin-shell .blade-style-059,
+    .admin-shell .blade-style-080 {
+        @apply border border-white/10 bg-white/5 text-white;
+        box-shadow: 0 24px 60px rgb(0 0 0 / 22%), inset 0 1px 1px rgb(255 255 255 / 12%);
+        -webkit-backdrop-filter: blur(28px) saturate(150%);
+        backdrop-filter: blur(28px) saturate(150%);
     }
-    .blade-style-097 {
-        @apply min-h-screen bg-roller-admin-background text-roller-ink antialiased;
+    .admin-shell .blade-style-022,
+    .admin-shell .blade-style-039,
+    .admin-shell .blade-style-051,
+    .admin-shell .blade-style-060 {
+        @apply border-white/10;
     }
-    .blade-style-098 {
-        @apply bg-roller-ink text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col;
+    .admin-shell .blade-style-023,
+    .admin-shell .blade-style-032,
+    .admin-shell .blade-style-035,
+    .admin-shell .blade-style-054,
+    .admin-shell .blade-style-062,
+    .admin-shell .blade-style-069,
+    .admin-shell .blade-style-073,
+    .admin-shell .blade-style-077,
+    .admin-shell .blade-style-079 {
+        @apply text-white;
     }
-    .blade-style-099 {
-        @apply flex items-center justify-between px-5 py-5 lg:px-7 lg:py-7;
+    .admin-shell .blade-style-024,
+    .admin-shell .blade-style-026,
+    .admin-shell .blade-style-033,
+    .admin-shell .blade-style-044,
+    .admin-shell .blade-style-052,
+    .admin-shell .blade-style-055,
+    .admin-shell .blade-style-057,
+    .admin-shell .blade-style-063,
+    .admin-shell .blade-style-068,
+    .admin-shell .blade-style-070,
+    .admin-shell .blade-style-071,
+    .admin-shell .blade-style-076 {
+        @apply text-white/50;
     }
-    .blade-style-100 {
-        @apply text-xl font-black tracking-[-0.08em];
+    .admin-shell .blade-style-029 {
+        @apply bg-white/5 text-white/50;
     }
-    .blade-style-101 {
-        @apply text-roller-orange;
+    .admin-shell .blade-style-031 {
+        @apply divide-white/10;
     }
-    .blade-style-102 {
-        @apply text-xs font-semibold text-white/55 hover:text-white lg:hidden;
+    .admin-shell .blade-style-034,
+    .admin-shell .blade-style-042,
+    .admin-shell .blade-style-075 {
+        @apply text-white/80;
     }
-    .blade-style-103 {
-        @apply flex gap-2 overflow-x-auto px-4 pb-4 lg:flex-col lg:px-4;
+    .admin-shell .blade-style-037 {
+        @apply border border-white/10 bg-white/5 text-white/65;
     }
-    .blade-style-104 {
-        @apply mt-auto hidden border-t border-white/10 px-6 py-5 lg:block;
+    .admin-shell .blade-style-040,
+    .admin-shell .blade-style-041 {
+        @apply text-white/75;
     }
-    .blade-style-105 {
-        @apply text-sm text-white/60 hover:text-white;
+    .admin-shell .blade-style-047,
+    .admin-shell .blade-style-048,
+    .admin-shell .blade-style-049,
+    .admin-shell .blade-style-065 {
+        @apply border-white/15 bg-black/25 text-white;
     }
-    .blade-style-106 {
-        @apply lg:ml-64;
+    .admin-shell .blade-style-050,
+    .admin-shell .blade-style-066 {
+        @apply bg-roller-red text-white hover:bg-white hover:text-black;
     }
-    .blade-style-107 {
-        @apply flex items-center justify-between border-b border-black/5 bg-white px-5 py-4 sm:px-8;
+    .admin-shell .blade-style-080 {
+        @apply text-white/55;
     }
-    .blade-style-108 {
-        @apply text-xs font-semibold uppercase tracking-[0.16em] text-black/40;
-    }
-    .blade-style-109 {
-        @apply mt-1 text-sm font-bold;
-    }
-    .blade-style-110 {
-        @apply rounded-full border border-black/10 px-4 py-2 text-sm font-semibold transition hover:border-roller-ink hover:bg-roller-ink hover:text-white;
-    }
-    .blade-style-111 {
-        @apply mx-auto max-w-7xl px-5 py-8 sm:px-8;
+    .admin-shell .blade-style-081 a {
+        @apply text-white/70;
     }
     .blade-style-112 {
         @apply mb-6 rounded-xl px-4 py-3 text-sm;
@@ -2271,6 +2682,7 @@ body:has(.storefront-location) > .storefront-footer,
 body:has(.product-show) > .storefront-footer,
 body:has(.storefront-cart) > .storefront-footer,
 body:has(.storefront-checkout) > .storefront-footer,
+body:has(.admin-login) > .storefront-footer,
 body:has(.storefront-order-confirmation) > .storefront-footer {
     margin-top: 0;
 }

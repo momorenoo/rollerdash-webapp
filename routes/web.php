@@ -31,8 +31,8 @@ Route::middleware('auth')->group(function (): void {
 Route::get('/orders/{order:order_number}', [CheckoutController::class, 'show'])->name('orders.show');
 
 Route::middleware('guest')->group(function (): void {
-    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
-    Route::post('/login', [AuthenticatedSessionController::class, 'store'])
+    Route::get('/loginkan.rollerdash', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/loginkan.rollerdash', [AuthenticatedSessionController::class, 'store'])
         ->middleware('throttle:5,1')
         ->name('login.store');
 });
@@ -52,5 +52,5 @@ Route::prefix('admin')
         Route::get('/orders', [DashboardOrderController::class, 'index'])->name('orders.index');
         Route::patch('/orders/{order}', [DashboardOrderController::class, 'update'])->name('orders.update');
         Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
-        Route::patch('/inventory/{variant}', [InventoryController::class, 'update'])->name('inventory.update');
+        Route::patch('/inventory', [InventoryController::class, 'update'])->name('inventory.update');
     });
