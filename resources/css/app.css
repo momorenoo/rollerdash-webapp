@@ -767,32 +767,35 @@ body {
     .blade-style-038 {
         @apply mt-7 overflow-hidden rounded-2xl bg-white shadow-sm;
     }
-    .admin-inventory-search {
+    .admin-search {
         @apply grid gap-2 border-b border-white/10 px-5 py-5 sm:px-6;
     }
-    .admin-inventory-search__label {
+    .admin-search--standalone {
+        @apply mt-7 overflow-hidden rounded-2xl border border-white/10 bg-white/5;
+    }
+    .admin-search__label {
         @apply text-xs font-semibold text-white/75;
     }
-    .admin-inventory-search__controls {
+    .admin-search__controls {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto auto;
         gap: 8px;
     }
-    .admin-inventory-search__input {
+    .admin-search__input {
         @apply min-w-0 rounded-xl border border-white/15 bg-black/25 px-4 py-3 text-xs text-white placeholder:text-white/35;
     }
-    .admin-inventory-search__input:focus {
+    .admin-search__input:focus {
         border-color: rgb(255 1 8 / 70%);
         outline: none;
         box-shadow: 0 0 0 3px rgb(255 1 8 / 15%);
     }
-    .admin-inventory-search__submit {
+    .admin-search__submit {
         @apply rounded-xl bg-roller-red px-4 py-3 text-xs font-bold text-white transition hover:bg-white hover:text-black;
     }
-    .admin-inventory-search__reset {
+    .admin-search__reset {
         @apply self-center rounded-xl border border-white/10 px-3 py-2.5 text-xs font-semibold text-white/60 transition hover:border-roller-red hover:text-white;
     }
-    .admin-inventory-search__hint {
+    .admin-search__hint {
         @apply text-[10px] text-white/40;
     }
     .admin-inventory-batch__actions {
@@ -805,10 +808,10 @@ body {
         @apply self-start rounded-xl bg-roller-red px-5 py-3 text-xs font-bold text-white transition hover:bg-white hover:text-black;
     }
     @media (max-width: 520px) {
-        .admin-inventory-search__controls {
+        .admin-search__controls {
             grid-template-columns: minmax(0, 1fr) auto;
         }
-        .admin-inventory-search__input {
+        .admin-search__input {
             grid-column: 1 / -1;
         }
     }

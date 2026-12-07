@@ -12,6 +12,27 @@
         <span class="blade-style-037">{{ $orders->total() }} total orders</span>
     </div>
 
+    <form class="admin-search admin-search--standalone" method="GET" action="{{ route('admin.orders.index') }}" role="search">
+        <label class="admin-search__label" for="orders-search">Cari order</label>
+        <div class="admin-search__controls">
+            <input
+                class="admin-search__input"
+                id="orders-search"
+                name="search"
+                type="search"
+                value="{{ $search }}"
+                maxlength="100"
+                placeholder="Nomor order, pelanggan, telepon, produk, atau SKU"
+                autocomplete="off"
+            >
+            <button class="admin-search__submit" type="submit">Cari</button>
+            @if ($search !== '')
+                <a class="admin-search__reset" href="{{ route('admin.orders.index') }}">Reset</a>
+            @endif
+        </div>
+        <p class="admin-search__hint">Cari berdasarkan nomor order, data pelanggan, status, nama produk, SKU, atau varian.</p>
+    </form>
+
     <div class="blade-style-058">
         @forelse ($orders as $order)
             <article class="blade-style-059">
@@ -66,7 +87,13 @@
                 </div>
             </article>
         @empty
-            <div class="blade-style-080">Belum ada order.</div>
+            <div class="blade-style-080">
+                @if ($search !== '')
+                    Tidak ada order yang cocok dengan pencarian "{{ $search }}".
+                @else
+                    Belum ada order.
+                @endif
+            </div>
         @endforelse
     </div>
     <div class="blade-style-081">{{ $orders->links() }}</div>

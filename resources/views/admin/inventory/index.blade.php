@@ -17,11 +17,11 @@
             <h2 class="blade-style-023">Stock by variant</h2>
             <p class="blade-style-024">Low-stock variants appear first.</p>
         </div>
-        <form class="admin-inventory-search" method="GET" action="{{ route('admin.inventory.index') }}" role="search">
-            <label class="admin-inventory-search__label" for="inventory-search">Cari item</label>
-            <div class="admin-inventory-search__controls">
+        <form class="admin-search" method="GET" action="{{ route('admin.inventory.index') }}" role="search">
+            <label class="admin-search__label" for="inventory-search">Cari item</label>
+            <div class="admin-search__controls">
                 <input
-                    class="admin-inventory-search__input"
+                    class="admin-search__input"
                     id="inventory-search"
                     name="search"
                     type="search"
@@ -30,12 +30,12 @@
                     placeholder="Nama produk, kategori, SKU, ukuran, atau warna"
                     autocomplete="off"
                 >
-                <button class="admin-inventory-search__submit" type="submit">Cari</button>
+                <button class="admin-search__submit" type="submit">Cari</button>
                 @if ($search !== '')
-                    <a class="admin-inventory-search__reset" href="{{ route('admin.inventory.index') }}">Reset</a>
+                    <a class="admin-search__reset" href="{{ route('admin.inventory.index') }}">Reset</a>
                 @endif
             </div>
-            <p class="admin-inventory-search__hint">Cari nama, kategori, SKU, ukuran, atau warna. Bisa gabungkan kata, misalnya "teana biru".</p>
+            <p class="admin-search__hint">Cari nama, kategori, SKU, ukuran, atau warna. Bisa gabungkan kata, misalnya "teana biru".</p>
         </form>
         @if ($variants->isEmpty())
             <p class="blade-style-026">

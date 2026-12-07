@@ -8,6 +8,7 @@ use App\Models\ProductVariant;
 use App\Models\StockMovement;
 use App\OrderStatus;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -16,14 +17,48 @@ use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $orders = Order::query()
-            ->with('items')
-            ->latest()
-            ->paginate(12);
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+        ]);
+        $search = trim($validated['search'] ?? '');
 
-        return view('admin.orders.index', ['orders' => $orders]);
+        $ordersQuery = Order::query()->with('items');
+
+        if ($search !== '') {
+            $searchTerms = preg_split('/\s+/', $search, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+            foreach ($searchTerms as $searchTerm) {
+                $searchPattern = "%{$searchTerm}%";
+
+                $ordersQuery->where(function (Builder $query) use ($searchPattern): void {
+                    $query->where('order_number', 'like', $searchPattern)
+                        ->orWhere('customer_name', 'like', $searchPattern)
+                        ->orWhere('customer_email', 'like', $searchPattern)
+                        ->orWhere('phone', 'like', $searchPattern)
+                        ->orWhere('shipping_address', 'like', $searchPattern)
+                        ->orWhere('notes', 'like', $searchPattern)
+                        ->orWhere('status', 'like', $searchPattern)
+                        ->orWhereHas('items', function (Builder $itemQuery) use ($searchPattern): void {
+                            $itemQuery
+                                ->where('product_name', 'like', $searchPattern)
+                                ->orWhere('sku', 'like', $searchPattern)
+                                ->orWhere('variant_label', 'like', $searchPattern);
+                        });
+                });
+            }
+        }
+
+        $orders = $ordersQuery
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('admin.orders.index', [
+            'orders' => $orders,
+            'search' => $search,
+        ]);
     }
 
     public function update(Request $request, Order $order): RedirectResponse
