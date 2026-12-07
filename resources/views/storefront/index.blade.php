@@ -172,7 +172,7 @@
                         </span>
                         <div>
                             <h3>Alamat</h3>
-                            <p>Yogyakarta, Indonesia</p>
+                            <p>Jl. Cenderawasih No.17, Mrican, Caturtunggal, Kec. Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281, Indonesia</p>
                             <p>Fitting boots, konsultasi setup frame &amp; wheel langsung di store</p>
                         </div>
                     </div>

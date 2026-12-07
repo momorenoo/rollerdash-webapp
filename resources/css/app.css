@@ -2206,10 +2206,6 @@ body {
     animation: storefront-partnership-scroll-right 28s linear infinite;
 }
 
-.storefront-partnership__logos:hover .storefront-partnership__logos-track {
-    animation-play-state: paused;
-}
-
 .storefront-partnership__logos-group {
     display: flex;
     flex: none;
