@@ -71,6 +71,7 @@
                             <button class="storefront-profile__edit-button" type="button" data-profile-edit>
                                 Edit profile
                             </button>
+                            <a class="storefront-profile__orders-link" href="{{ route('customer.orders.index') }}">My Orders</a>
                             <form class="storefront-profile__logout" method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit">Log out</button>
@@ -142,6 +143,7 @@
             @yield('content')
         </main>
 
+        @unless (request()->routeIs('login'))
         <footer class="storefront-footer">
             <div class="storefront-footer__main">
                 <div class="storefront-footer__contacts" aria-label="Informasi kontak">
@@ -189,6 +191,7 @@
             </div>
             <p class="storefront-footer__copyright">© {{ now()->year }} Rollerdash. All rights reserved.</p>
         </footer>
+        @endunless
         @stack('scripts')
         @auth
             @if (! auth()->user()->is_admin)

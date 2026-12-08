@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\CustomerProfileController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CustomerOrderController;
 use App\Http\Controllers\Dashboard\InventoryController;
 use App\Http\Controllers\Dashboard\OrderController as DashboardOrderController;
 use App\Http\Controllers\DashboardController;
@@ -26,9 +27,11 @@ Route::middleware('auth')->group(function (): void {
 
     Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
-});
 
-Route::get('/orders/{order:order_number}', [CheckoutController::class, 'show'])->name('orders.show');
+    Route::get('/my-orders', [CustomerOrderController::class, 'index'])->name('customer.orders.index');
+    Route::get('/my-orders/{order:order_number}', [CustomerOrderController::class, 'show'])->name('customer.orders.show');
+    Route::get('/orders/{order:order_number}', [CheckoutController::class, 'show'])->name('orders.show');
+});
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/loginkan.rollerdash', [AuthenticatedSessionController::class, 'create'])->name('login');

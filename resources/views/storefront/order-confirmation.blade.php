@@ -7,7 +7,17 @@
         <div class="storefront-order-confirmation__mark" aria-hidden="true">✓</div>
         <p class="storefront-order-confirmation__eyebrow">Order received</p>
         <h1 class="storefront-order-confirmation__title">You’re on your way.</h1>
-        <p class="storefront-order-confirmation__message">Pesananmu sudah masuk. Tim kami akan menghubungi lewat WhatsApp untuk konfirmasi stok, ongkir, dan pembayaran.</p>
+        <p class="storefront-order-confirmation__message">Pesananmu sudah tercatat. Konfirmasi stok, ongkir, dan pembayaran akan dilakukan melalui WhatsApp Admin.</p>
+        @if (session()->has('whatsapp_redirect_url'))
+            <p class="storefront-order-confirmation__message" role="status">
+                Halaman ini sedang mengarahkanmu ke WhatsApp Admin. Jika tidak terbuka, gunakan tombol di bawah.
+            </p>
+            <script>
+                window.setTimeout(() => {
+                    window.location.assign({{ Illuminate\Support\Js::from(session('whatsapp_redirect_url')) }});
+                }, 1300);
+            </script>
+        @endif
         <div class="storefront-order-confirmation__card">
             <div class="storefront-order-confirmation__header">
                 <div>
@@ -29,6 +39,12 @@
                 <span>Rp {{ number_format($order->subtotal, 0, ',', '.') }}</span>
             </div>
         </div>
+        <a
+            class="storefront-order-confirmation__link"
+            href="{{ $whatsappRedirectUrl }}"
+            target="_blank"
+            rel="noopener noreferrer"
+        >Lanjut ke WhatsApp Admin</a>
         <a class="storefront-order-confirmation__link" href="{{ route('storefront.index') }}">Back to the shop</a>
     </section>
 @endsection

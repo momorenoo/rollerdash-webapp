@@ -155,28 +155,46 @@ class StoreFlowTest extends TestCase
 
     public function test_checkout_creates_order_and_reserves_inventory(): void
     {
+        config(['services.whatsapp.admin_number' => '6281234567890']);
+
+        $customer = User::factory()->create(['email' => 'rani@example.com']);
         $product = Product::factory()->create(['price' => 1500000]);
         $variant = ProductVariant::factory()->for($product)->create([
             'size' => '40',
             'stock' => 5,
         ]);
 
-        $response = $this->actingAs(User::factory()->create())
+        $response = $this->actingAs($customer)
             ->withSession(['cart' => [$variant->id => 2]])
             ->post(route('checkout.store'), [
                 'customer_name' => 'Rani Santoso',
-                'customer_email' => 'rani@example.com',
+                'customer_email' => 'checkout@example.com',
                 'phone' => '08123456789',
                 'shipping_address' => 'Jl. Skatepark No. 8, Jakarta',
                 'notes' => 'Hubungi sore hari',
             ]);
 
         $order = Order::query()->firstOrFail();
+        $whatsappMessage = implode("\n", [
+            "Order Number: {$order->order_number}",
+            'Nama customer: Rani Santoso',
+            'No. Telp: 08123456789',
+            'Alamat pengiriman: Jl. Skatepark No. 8, Jakarta',
+            '',
+            'Daftar pesanan:',
+            '- '.$product->name.' (40 / Black) | Qty: 2 | Subtotal: Rp 3.000.000',
+            '',
+            'Total produk: Rp 3.000.000',
+            'Mohon konfirmasi stok, ongkir, dan pembayaran untuk pesanan ini.',
+        ]);
+        $whatsappUrl = 'https://wa.me/6281234567890?text='.rawurlencode($whatsappMessage);
 
-        $response->assertRedirect(route('orders.show', $order));
+        $response
+            ->assertRedirect(route('orders.show', $order))
+            ->assertSessionHas('whatsapp_redirect_url', $whatsappUrl);
         $this->assertDatabaseHas('orders', [
             'order_number' => $order->order_number,
-            'customer_email' => 'rani@example.com',
+            'customer_email' => $customer->email,
             'status' => OrderStatus::Pending->value,
             'subtotal' => 3000000,
         ]);
@@ -193,16 +211,104 @@ class StoreFlowTest extends TestCase
             'quantity_change' => -2,
             'reason' => 'order',
         ]);
+
+        $this->get(route('orders.show', $order))
+            ->assertOk()
+            ->assertSee('Halaman ini sedang mengarahkanmu ke WhatsApp Admin.')
+            ->assertSee('window.location.assign', false)
+            ->assertSee('Lanjut ke WhatsApp Admin')
+            ->assertSee($whatsappUrl, false);
+
+        $this->get(route('orders.show', $order))
+            ->assertOk()
+            ->assertSee('Lanjut ke WhatsApp Admin')
+            ->assertSee($whatsappUrl, false)
+            ->assertDontSee('window.location.assign', false);
+    }
+
+    public function test_customer_can_view_their_order_history_and_details(): void
+    {
+        $customer = User::factory()->create(['email' => 'customer@example.com']);
+        $order = Order::factory()->create([
+            'customer_email' => $customer->email,
+            'order_number' => 'RD-CUSTOMER-001',
+            'subtotal' => 1200000,
+        ]);
+        OrderItem::factory()->for($order)->create();
+        Order::factory()->create([
+            'customer_email' => 'other@example.com',
+            'order_number' => 'RD-OTHER-001',
+        ]);
+
+        $this->actingAs($customer)
+            ->get(route('customer.orders.index'))
+            ->assertOk()
+            ->assertSee('RD-CUSTOMER-001')
+            ->assertSee('Street Runner 80')
+            ->assertSee('Chat WhatsApp Admin')
+            ->assertSee('My Orders')
+            ->assertDontSee('RD-OTHER-001');
+
+        $this->assertSame([$order->id], $customer->orders()->pluck('id')->all());
+
+        $this->get(route('customer.orders.show', $order))
+            ->assertRedirect(route('orders.show', $order));
+
+        $this->get(route('orders.show', $order))
+            ->assertOk()
+            ->assertSee('RD-CUSTOMER-001')
+            ->assertSee('Street Runner 80');
+    }
+
+    public function test_customer_receives_forbidden_response_for_another_customers_order(): void
+    {
+        $customer = User::factory()->create(['email' => 'customer@example.com']);
+        $order = Order::factory()->create([
+            'customer_email' => 'other@example.com',
+            'order_number' => 'RD-OTHER-002',
+        ]);
+
+        $this->actingAs($customer)
+            ->get(route('customer.orders.show', $order))
+            ->assertForbidden();
+
+        $this->get(route('orders.show', $order))
+            ->assertForbidden();
+    }
+
+    public function test_guest_is_redirected_to_login_from_customer_order_routes(): void
+    {
+        $order = Order::factory()->create(['order_number' => 'RD-GUEST-001']);
+
+        $this->get(route('customer.orders.index'))
+            ->assertRedirect(route('login'));
+
+        $this->get(route('customer.orders.show', $order))
+            ->assertRedirect(route('login'));
+    }
+
+    public function test_customer_sees_catalog_call_to_action_when_order_history_is_empty(): void
+    {
+        $customer = User::factory()->create();
+
+        $this->actingAs($customer)
+            ->get(route('customer.orders.index'))
+            ->assertOk()
+            ->assertSee('Belum ada riwayat order')
+            ->assertSee('Jelajahi katalog')
+            ->assertSee(route('storefront.index'), false);
     }
 
     public function test_order_pages_hide_legacy_eu_prefix_from_variant_labels(): void
     {
-        $order = Order::factory()->create();
+        $customer = User::factory()->create(['email' => 'customer@example.com']);
+        $order = Order::factory()->create(['customer_email' => $customer->email]);
         OrderItem::factory()->for($order)->create([
             'variant_label' => 'EU 40 / Black',
         ]);
 
-        $this->get(route('orders.show', $order))
+        $this->actingAs($customer)
+            ->get(route('orders.show', $order))
             ->assertOk()
             ->assertSee('40 / Black')
             ->assertDontSee('EU 40');
@@ -249,6 +355,7 @@ class StoreFlowTest extends TestCase
             ->assertSee('value="Rani Santoso"', false)
             ->assertSee('value="rani@example.com"', false)
             ->assertSee('storefront-profile__trigger', false)
+            ->assertSee('My Orders')
             ->assertSee('Edit profile')
             ->assertSee('Log out');
     }
@@ -478,6 +585,7 @@ class StoreFlowTest extends TestCase
 
         $this->get('/loginkan.rollerdash')
             ->assertOk()
+            ->assertDontSee('<footer class="storefront-footer">', false)
             ->assertSee('Staff access')
             ->assertSee('Sign in to dashboard')
             ->assertDontSee('Continue with Google');

@@ -45,7 +45,9 @@ class CheckoutController extends Controller
             ]);
         }
 
-        $order = DB::transaction(function () use ($cart, $validated): Order {
+        $customerEmail = auth()->check() ? auth()->user()->email : $validated['customer_email'];
+
+        $order = DB::transaction(function () use ($cart, $validated, $customerEmail): Order {
             $reservedItems = [];
             $subtotal = 0;
 
@@ -77,7 +79,7 @@ class CheckoutController extends Controller
             $order = Order::create([
                 'order_number' => Str::upper('RD-'.Str::random(8)),
                 'customer_name' => $validated['customer_name'],
-                'customer_email' => $validated['customer_email'],
+                'customer_email' => $customerEmail,
                 'phone' => $validated['phone'],
                 'shipping_address' => $validated['shipping_address'],
                 'notes' => $validated['notes'] ?? null,
@@ -113,13 +115,49 @@ class CheckoutController extends Controller
 
         session()->forget('cart');
 
-        return redirect()->route('orders.show', $order);
+        return redirect()->route('orders.show', $order)
+            ->with('whatsapp_redirect_url', $this->whatsappRedirectUrl($order));
     }
 
     public function show(Order $order): View
     {
+        abort_unless($order->customer_email === auth()->user()->email, 403);
+
         $order->load('items');
 
-        return view('storefront.order-confirmation', ['order' => $order]);
+        return view('storefront.order-confirmation', [
+            'order' => $order,
+            'whatsappRedirectUrl' => session('whatsapp_redirect_url') ?? $this->whatsappRedirectUrl($order),
+        ]);
+    }
+
+    private function whatsappRedirectUrl(Order $order): string
+    {
+        $order->loadMissing('items');
+
+        $messageLines = [
+            "Order Number: {$order->order_number}",
+            "Nama customer: {$order->customer_name}",
+            "No. Telp: {$order->phone}",
+            "Alamat pengiriman: {$order->shipping_address}",
+            '',
+            'Daftar pesanan:',
+        ];
+
+        foreach ($order->items as $item) {
+            $messageLines[] = sprintf(
+                '- %s (%s) | Qty: %d | Subtotal: Rp %s',
+                $item->product_name,
+                $item->variant_label,
+                $item->quantity,
+                number_format($item->line_total, 0, ',', '.'),
+            );
+        }
+
+        $messageLines[] = '';
+        $messageLines[] = 'Total produk: Rp '.number_format($order->subtotal, 0, ',', '.');
+        $messageLines[] = 'Mohon konfirmasi stok, ongkir, dan pembayaran untuk pesanan ini.';
+
+        return 'https://wa.me/'.config('services.whatsapp.admin_number').'?text='.rawurlencode(implode("\n", $messageLines));
     }
 }

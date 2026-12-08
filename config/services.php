@@ -41,4 +41,8 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI'),
     ],
 
+    'whatsapp' => [
+        'admin_number' => env('ADMIN_WHATSAPP_NUMBER', '6281234567890'),
+    ],
+
 ];

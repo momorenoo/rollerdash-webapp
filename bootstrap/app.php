@@ -14,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo(function (Request $request): string {
-            if ($request->is('admin', 'admin/*')) {
+            if ($request->is('admin', 'admin/*', 'my-orders', 'my-orders/*', 'orders/*')) {
                 return route('login');
             }
 
