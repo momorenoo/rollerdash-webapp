@@ -10,6 +10,7 @@
         @stack('styles')
     </head>
     <body class="blade-style-113">
+    @include('components.page-transition')
     <header class="storefront-nav-wrap">
         <div class="storefront-nav">
             <a class="storefront-nav__brand" href="{{ route('storefront.index') }}">

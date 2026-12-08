@@ -9,6 +9,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="admin-shell">
+        @include('components.page-transition')
         <header class="admin-topbar">
             <div class="admin-topbar__inner admin-glass">
                 <a class="admin-topbar__brand" href="{{ route('admin.dashboard') }}">ROLLER<span>DASH.</span></a>

@@ -26,3 +26,67 @@ if (productCatalog) {
         });
     });
 }
+
+const pageTransition = document.querySelector('[data-page-transition]');
+
+if (pageTransition) {
+    const showPageTransition = () => {
+        if (!pageTransition.hidden) {
+            return;
+        }
+
+        pageTransition.hidden = false;
+        requestAnimationFrame(() => pageTransition.classList.add('is-visible'));
+    };
+
+    document.addEventListener('click', (event) => {
+        if (
+            event.defaultPrevented
+            || event.button !== 0
+            || event.metaKey
+            || event.ctrlKey
+            || event.shiftKey
+            || event.altKey
+            || !(event.target instanceof Element)
+        ) {
+            return;
+        }
+
+        const link = event.target.closest('a[href]');
+
+        if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) {
+            return;
+        }
+
+        const destination = new URL(link.href, window.location.href);
+
+        if (
+            destination.origin !== window.location.origin
+            || (destination.pathname === window.location.pathname && destination.search === window.location.search)
+        ) {
+            return;
+        }
+
+        showPageTransition();
+    });
+
+    document.addEventListener('submit', (event) => {
+        const form = event.target;
+
+        if (
+            event.defaultPrevented
+            || !(form instanceof HTMLFormElement)
+            || (form.target && form.target !== '_self')
+            || form.method.toLowerCase() === 'dialog'
+        ) {
+            return;
+        }
+
+        showPageTransition();
+    });
+
+    window.addEventListener('pageshow', () => {
+        pageTransition.classList.remove('is-visible');
+        pageTransition.hidden = true;
+    });
+}
