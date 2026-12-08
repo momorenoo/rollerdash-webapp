@@ -3,7 +3,7 @@
 @section('title', 'Rollerdash — Skate your way')
 
 @section('content')
-    <section id="home" class="storefront-hero">
+    <section id="home" class="storefront-hero" data-skeleton-media="video">
         <video class="storefront-hero__video" autoplay loop muted playsinline aria-hidden="true">
             <source src="{{ asset('videos/hero-video.mp4') }}" type="video/mp4">
         </video>
@@ -148,7 +148,7 @@
 
     <section id="location" class="storefront-location" aria-labelledby="storefront-location-title">
         <div class="storefront-location__layout">
-            <div class="storefront-location__map-card">
+            <div class="storefront-location__map-card" data-skeleton-media="iframe">
                 {{-- Replace this URL with the store's exact Google Maps location when available. --}}
                 <iframe
                     src="https://maps.google.com/maps?q=Rollerdash%20Yogyakarta&t=&z=15&ie=UTF8&iwloc=&output=embed"

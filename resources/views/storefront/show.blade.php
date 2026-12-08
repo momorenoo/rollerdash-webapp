@@ -53,7 +53,7 @@
 
         <div class="product-show__layout">
             <div class="product-show__gallery">
-                <div class="product-show__media">
+                <div class="product-show__media" data-skeleton-media="image">
                     <div class="product-show__glow" aria-hidden="true"></div>
                     <span class="product-show__category">{{ $product->category }}</span>
                     @if ($product->image_path)

@@ -18,7 +18,7 @@
                     @foreach ($items as $item)
                         @php($variant = $item['variant'])
                         <article class="blade-style-140">
-                            <div class="blade-style-141">
+                            <div class="blade-style-141" data-skeleton-media="image">
                                 @if ($variant->product->image_path)
                                     <img class="blade-style-223" src="{{ asset($variant->product->image_path) }}" alt="{{ $variant->product->name }}">
                                 @else

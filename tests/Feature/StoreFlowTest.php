@@ -940,6 +940,51 @@ class StoreFlowTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_storefront_and_admin_render_skeleton_loading_markup(): void
+    {
+        $product = Product::factory()->create([
+            'name' => 'Street Runner 80',
+            'slug' => 'street-runner-80',
+        ]);
+        $variant = ProductVariant::factory()->for($product)->create(['stock' => 4]);
+
+        $this->get(route('storefront.index'))
+            ->assertOk()
+            ->assertSee('data-page-transition', false)
+            ->assertSee('data-page-transition-layout="default"', false)
+            ->assertSee('data-page-transition-layout="product"', false)
+            ->assertSee('data-page-transition-layout="cart"', false)
+            ->assertSee('data-page-transition-layout="orders"', false)
+            ->assertSee('data-page-transition-layout="admin"', false)
+            ->assertSee('data-skeleton-media="video"', false)
+            ->assertSee('data-skeleton-media="image"', false)
+            ->assertSee('data-skeleton-media="iframe"', false);
+
+        $this->post(route('cart.items.store'), [
+            'variant_id' => $variant->id,
+            'quantity' => 1,
+        ])->assertRedirect(route('cart.index'));
+
+        $this->get(route('cart.index'))
+            ->assertOk()
+            ->assertSee('data-page-transition', false)
+            ->assertSee('data-skeleton-media="image"', false);
+
+        $customer = User::factory()->create();
+        $this->actingAs($customer)
+            ->get(route('products.show', $product))
+            ->assertOk()
+            ->assertSee('data-page-transition', false)
+            ->assertSee('data-skeleton-media="image"', false);
+
+        $admin = $this->createAdmin();
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('data-page-transition', false)
+            ->assertSee('data-page-transition-layout="admin"', false);
+    }
+
     private function createAdmin(): User
     {
         $admin = User::factory()->create();
