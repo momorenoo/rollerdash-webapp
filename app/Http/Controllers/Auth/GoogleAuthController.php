@@ -12,10 +12,15 @@ class GoogleAuthController extends Controller
 {
     public function redirect(Request $request): RedirectResponse
     {
-        $intended = $request->string('intended')->toString();
+        $intended = $request->query('intended');
 
-        if ($request->filled('intended') && str_starts_with($intended, url('/'))) {
-            $request->session()->put('url.intended', $intended);
+        if (
+            is_string($intended)
+            && str_starts_with($intended, '/')
+            && ! str_starts_with($intended, '//')
+            && !str_starts_with($intended, '/\\')
+        ) {
+            session(['url.intended' => $intended]);
         }
 
         return Socialite::driver('google')->redirect();
