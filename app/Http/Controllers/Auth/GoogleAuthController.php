@@ -14,13 +14,22 @@ class GoogleAuthController extends Controller
     {
         $intended = $request->query('intended');
 
-        if (
-            is_string($intended)
-            && str_starts_with($intended, '/')
-            && ! str_starts_with($intended, '//')
-            && !str_starts_with($intended, '/\\')
-        ) {
-            session(['url.intended' => $intended]);
+        if (is_string($intended) && $intended !== '') {
+            $isSafeRelative = str_starts_with($intended, '/')
+                && ! str_starts_with($intended, '//')
+                && ! str_starts_with($intended, '/\\');
+
+            $appParts = parse_url(url('/'));
+            $targetParts = parse_url($intended);
+
+            $isSameOrigin = isset($targetParts['scheme'], $targetParts['host'])
+                && ($targetParts['scheme'] ?? null) === ($appParts['scheme'] ?? null)
+                && ($targetParts['host'] ?? null) === ($appParts['host'] ?? null)
+                && ($targetParts['port'] ?? null) === ($appParts['port'] ?? null);
+
+            if ($isSafeRelative || $isSameOrigin) {
+                session(['url.intended' => $intended]);
+            }
         }
 
         return Socialite::driver('google')->redirect();
