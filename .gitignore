@@ -25,3 +25,18 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# AI Agents & Skills
+.agents/
+.claude/
+.hermes/
+.cursor/
+.windsurf/
+.cline/
+.codex/
+.gemini/
+.opencode/
+.mcp.json
+boost.json
+opencode.json
+skills-lock.json
